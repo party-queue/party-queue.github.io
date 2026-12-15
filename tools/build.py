@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Builds en/index.html and pl/index.html (and the root redirect) from the text below. Run: python3 tools/build.py"""
-import os, html
+import hashlib
+import html
+import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "https://github.com/party-queue/party-queue"
@@ -8,13 +10,16 @@ APK = REPO + "/releases/latest/download/party-queue.apk"
 SHA = REPO + "/releases/latest/download/party-queue.apk.sha256"
 SITE = "https://party-queue.github.io"
 SUPPORT = "https://suppi.pl/mleczakm"
-BUILD = __import__("time").strftime("%Y%m%d%H%M")
 
-# Inline SVG flags: emoji flags show up as the letters "GB" / "PL" on Windows.
-FLAG = {
-    "en": '<svg class="flag" width="30" height="20" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="fs"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ft"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fs)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ft)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
-    "pl": '<svg class="flag" width="30" height="20" viewBox="0 0 8 5" aria-hidden="true" focusable="false"><rect width="8" height="5" fill="#fff"/><rect y="2.5" width="8" height="2.5" fill="#dc143c"/></svg>',
-}
+
+def versioned(path):
+    with open(os.path.join(ROOT, path), "rb") as asset:
+        version = hashlib.sha256(asset.read()).hexdigest()[:10]
+    return f"{path}?v={version}"
+
+
+STYLE = versioned("assets/style.css")
+SCRIPT = versioned("assets/site.js")
 
 # -------------------------------------------------------------------------------------------------------------- text
 T = {}
@@ -23,25 +28,26 @@ T["en"] = dict(
     lang="en", other="pl", other_name="Polski", locale="en_GB",
     title="Party Queue – a party jukebox for Android: YouTube without ads, guests add the songs",
     desc="Party Queue turns an Android phone into a party jukebox: ad-free YouTube, a queue everyone can add songs to from their own phone or laptop through a web page, no accounts. Free and open source.",
-    nav=[("features", "Features"), ("screens", "Screenshots"), ("install", "Install"), ("update", "Update"), ("faq", "FAQ")],
-    theme=("Auto", "Light", "Dark"),
-    h1="One phone.<br><span>One queue.</span><br>Everyone's songs.",
-    lead="Party Queue turns an Android phone into a party jukebox. It plays YouTube <b>without ads</b>, your guests add songs from <b>their own phones or laptops</b> through a web page, and you decide what plays next. No accounts, no API keys, nothing to install for guests.",
-    dl_btn="Download for Android", all_rel="All releases", src="Source code",
-    latest="Latest version: {v} · {date} · {mb} MB",
-    latest_fallback="Latest version: see the releases page · about 225 MB",
-    req="Android 10 or newer · 64-bit (arm64) phone or tablet · about 225 MB",
-    dl_h="Get the app", dl_sub="Scan the code with the phone you want to use as the jukebox, or open the link on it.",
-    qr_main="Scan to download the APK", 
-    dl_steps_h="Direct links",
-    dl_links=[("Latest APK (always the newest version)", APK), ("Checksum (SHA-256)", SHA), ("Release notes and older versions", REPO + "/releases"), ("New releases as a feed (RSS/Atom)", REPO + "/releases.atom")],
+    nav=[("how", "How it works"), ("download", "Install"), ("screens", "Screenshots"), ("faq", "FAQ")],
+    nav_label="Page sections", skip="Skip to content",
+    theme_label="Color theme", theme=("Auto", "Light", "Dark"),
+    eyebrow="The Android party jukebox",
+    h1="One phone.<br>One queue.<br><span>Everyone’s songs.</span>",
+    lead="Play YouTube without ads from one Android phone. Guests join in their browser and suggest songs. You choose what plays next.",
+    hero_dl="Get the Android app", hero_how="See how it works",
+    req="Android 10+ (arm64) for the host · Guests just need a browser",
+    dl_h="Get Party Queue",
+    dl_sub="Download the APK on the Android phone or tablet that will play the music.",
+    dl_btn="Download APK", qr_main="On a computer? Scan with the host phone.",
+    latest="Version {v} · {date} · {mb} MB", latest_no_size="Version {v} · {date}",
+    latest_fallback="APK · about 225 MB",
+    dl_links=[("Release notes", REPO + "/releases"), ("SHA-256 checksum", SHA), ("Update instructions", "#update")],
     how_h="How it works",
-    how_sub="Three minutes from install to the first song.",
-    how=[("Install and open it on the host phone", "The phone that plays the music. Keep it plugged in near the speakers. Join Wi-Fi (or switch on the phone's hotspot)."),
-         ("Pick the music", "Open a YouTube playlist (<i>YouTube</i> tab) or search for songs. The queue is yours; nothing is written back to YouTube."),
-         ("Show the QR code", "In the <i>Zaproś</i> (Invite) tab. Guests scan it, type a name and propose songs; you approve them as <i>next</i> or <i>at the end</i>. Make a friend a co-host and they can run the party from a laptop.")],
-    feat_h="Everything it does",
-    feat_sub="The complete list: what the host's app and the guests' web page can do.",
+    how_sub="The host plays the music. Everyone helps fill the queue.",
+    how=[("Set up the host phone", "Install Party Queue, connect the phone to your speakers, and join Wi-Fi or turn on its hotspot."),
+         ("Start the queue", "Open a YouTube playlist or search for songs in the app. Add tracks and choose what plays next."),
+         ("Invite your guests", "Show the QR code in <i>Zaproś</i> (Invite). Guests on the same network scan it, enter a name, and suggest songs from their browser.")],
+    feat_h="Explore the features",
     groups=[
         ("▶ Plays YouTube – without ads", [
             "<b>Ad-free playback</b> in an embedded Firefox engine (GeckoView) with uBlock Origin built in. No Google account, no API key.",
@@ -86,8 +92,9 @@ T["en"] = dict(
             "<b>Open source</b> (AGPL-3.0). Components used: GeckoView, uBlock Origin, Ktor, Jetpack Compose and others, listed in the repository.",
         ]),
     ],
-    shots_h="Screenshots", shots_sub="The host's app on the phone and the web page that guests and co-hosts see.",
-    shots_app="The app on the host's phone", shots_web="The web page for guests and co-hosts",
+    shots_h="Party Queue in action", shots_sub="See what the host and guests can do.",
+    shots_app="More Android screenshots", shots_web="More browser screenshots",
+    shot_close="Close", shot_previous="Previous", shot_next="Next",
     cap=dict(
         queue=("The queue", "Now playing with volume, the queue and the search button."),
         search=("Search", "Two arrow buttons: play next or add to the end."),
@@ -107,21 +114,22 @@ T["en"] = dict(
         web_guest_search=("A guest proposes a song", "The host decides."),
         web_mobile=("On phones", "The same page, in a phone layout."),
     ),
-    inst_h="Install",
-    inst_sub="Party Queue is not on Google Play, so you install the APK file yourself. It takes a minute.",
+    inst_h="Install the APK",
+    inst_sub="Party Queue is distributed directly on GitHub.",
     inst_steps=[
-        ("Download the APK on the phone", f"Scan the QR code above with the phone's camera, or open <a href=\"{APK}\">this link</a> on it. Your browser may warn that this type of file can harm your device – choose <i>Download anyway</i> / <i>Keep</i>. The file is about 225 MB."),
+        ("Download the APK on the phone", f"Use the QR code above or <a href=\"{APK}\">download the APK</a> in the phone’s browser. If the browser asks for confirmation, choose <i>Download anyway</i> or <i>Keep</i>."),
         ("Allow the installation", "Open the downloaded <code>party-queue.apk</code>. If Android asks, allow your browser (or file manager) to <i>Install unknown apps</i>: <i>Settings → Apps → Special access → Install unknown apps</i>. Google Play Protect may say the app was not scanned or comes from an unknown developer – choose <i>More details → Install anyway</i>."),
-        ("Open it and say yes twice", "Allow notifications (Android 13+; they keep the music alive with the screen off), and press <i>Pozwól</i> (Allow) on the banner that asks to let the app run in the background."),
+        ("Allow background playback", "Allow notifications on Android 13 and newer, then tap <i>Pozwól</i> (Allow) when the app asks to run in the background."),
         ("Connect and start the party", "Join the phone to Wi-Fi (or switch on its hotspot). Open the <i>YouTube</i> tab, pick a playlist, then show the QR code from the <i>Zaproś</i> tab. Guests must be on the same network."),
     ],
     verify_h="Check the download (optional)",
+    copy="Copy commands", copied="Commands copied", copy_error="Select and copy the commands manually.",
     verify_p="Every release carries a checksum file. Put both files in one folder and run:",
     verify_cmds="# macOS / Linux\nshasum -a 256 -c party-queue.apk.sha256\n\n# Windows (PowerShell)\n(Get-FileHash party-queue.apk -Algorithm SHA256).Hash.ToLower()   # compare with the .sha256 file\n\n# or install from a computer\nadb install -r party-queue.apk",
     upd_h="Update",
     upd_sub="There is no store, so updates are manual – and just as simple.",
     upd_steps=[
-        ("Check which version you have", "<i>Settings → Apps → Party Queue</i> shows the version at the bottom. The newest version is at the top of this page and on the <a href=\"" + REPO + "/releases\">releases page</a>."),
+        ("Check which version you have", "<i>Settings → Apps → Party Queue</i> shows the version at the bottom. Find the latest version in the <a href=\"#download\">download section</a> or on the <a href=\"" + REPO + "/releases\">releases page</a>."),
         ("Download the new APK and open it", "Use the same QR code or link. Android installs it <b>over the old version</b>; your queue, guests and settings stay."),
         ("Get told about new versions", "On GitHub press <i>Watch → Custom → Releases</i> on the <a href=\"" + REPO + "\">repository</a>, or subscribe to the <a href=\"" + REPO + "/releases.atom\">releases feed</a> in any feed reader."),
     ],
@@ -149,25 +157,26 @@ T["pl"] = dict(
     lang="pl", other="en", other_name="English", locale="pl_PL",
     title="Party Queue – imprezowy jukebox na Androida: YouTube bez reklam, goście dodają piosenki",
     desc="Party Queue zamienia telefon z Androidem w imprezowy jukebox: YouTube bez reklam i kolejka, do której każdy dodaje piosenki z własnego telefonu lub laptopa przez stronę WWW. Bez kont. Darmowa i otwarta.",
-    nav=[("features", "Funkcje"), ("screens", "Zrzuty ekranu"), ("install", "Instalacja"), ("update", "Aktualizacja"), ("faq", "Pytania")],
-    theme=("Auto", "Jasny", "Ciemny"),
-    h1="Jeden telefon.<br><span>Jedna kolejka.</span><br>Piosenki wszystkich.",
-    lead="Party Queue zamienia telefon z Androidem w imprezowy jukebox. Gra YouTube <b>bez reklam</b>, goście dodają piosenki <b>z własnych telefonów i laptopów</b> przez stronę WWW, a Ty decydujesz, co zagra dalej. Bez kont, bez kluczy API i bez instalowania czegokolwiek przez gości.",
-    dl_btn="Pobierz na Androida", all_rel="Wszystkie wydania", src="Kod źródłowy",
-    latest="Najnowsza wersja: {v} · {date} · {mb} MB",
-    latest_fallback="Najnowsza wersja: zobacz stronę wydań · ok. 225 MB",
-    req="Android 10 lub nowszy · telefon lub tablet 64-bitowy (arm64) · ok. 225 MB",
-    dl_h="Pobierz aplikację", dl_sub="Zeskanuj kod telefonem, który ma być jukeboxem, albo otwórz na nim link.",
-    qr_main="Zeskanuj, aby pobrać APK", 
-    dl_steps_h="Bezpośrednie linki",
-    dl_links=[("Najnowszy APK (zawsze najnowsza wersja)", APK), ("Suma kontrolna (SHA-256)", SHA), ("Opis zmian i starsze wersje", REPO + "/releases"), ("Nowe wydania jako kanał (RSS/Atom)", REPO + "/releases.atom")],
+    nav=[("how", "Jak to działa"), ("download", "Instalacja"), ("screens", "Zrzuty ekranu"), ("faq", "Pytania")],
+    nav_label="Sekcje strony", skip="Przejdź do treści",
+    theme_label="Motyw kolorystyczny", theme=("Auto", "Jasny", "Ciemny"),
+    eyebrow="Imprezowy jukebox na Androida",
+    h1="Jeden telefon.<br>Jedna kolejka.<br><span>Piosenki wszystkich.</span>",
+    lead="Odtwarzaj YouTube bez reklam z jednego telefonu z Androidem. Goście dołączają w przeglądarce i proponują utwory. Ty decydujesz, co zagra dalej.",
+    hero_dl="Pobierz na Androida", hero_how="Jak to działa",
+    req="Dla gospodarza: Android 10+ (arm64) · Gościom wystarczy przeglądarka",
+    dl_h="Pobierz Party Queue",
+    dl_sub="Pobierz plik APK na telefon lub tablet z Androidem, z którego będziesz odtwarzać muzykę.",
+    dl_btn="Pobierz APK", qr_main="Jesteś przy komputerze? Zeskanuj kod telefonem gospodarza.",
+    latest="Wersja {v} · {date} · {mb} MB", latest_no_size="Wersja {v} · {date}",
+    latest_fallback="APK · ok. 225 MB",
+    dl_links=[("Informacje o wydaniach", REPO + "/releases"), ("Suma kontrolna SHA-256", SHA), ("Jak zaktualizować", "#update")],
     how_h="Jak to działa",
-    how_sub="Trzy minuty od instalacji do pierwszej piosenki.",
-    how=[("Zainstaluj i uruchom na telefonie gospodarza", "Na tym, który gra muzykę. Niech leży przy głośnikach, najlepiej na ładowarce. Połącz go z Wi-Fi (albo włącz na nim hotspot)."),
-         ("Wybierz muzykę", "Otwórz playlistę z YouTube (karta <i>YouTube</i>) albo wyszukaj piosenki. Kolejka jest Twoja; nic nie wraca na YouTube."),
-         ("Pokaż kod QR", "W karcie <i>Zaproś</i>. Goście skanują go, wpisują imię i proponują piosenki; Ty zatwierdzasz je jako <i>następną</i> albo <i>na koniec kolejki</i>. Zrób ze znajomego współhosta, a poprowadzi imprezę z laptopa.")],
-    feat_h="Wszystko, co potrafi",
-    feat_sub="Pełna lista: co umie aplikacja gospodarza i strona dla gości.",
+    how_sub="Gospodarz odtwarza muzykę, a wszyscy pomagają ułożyć kolejkę.",
+    how=[("Przygotuj telefon gospodarza", "Zainstaluj Party Queue, podłącz telefon do głośników i połącz się z Wi-Fi lub włącz hotspot."),
+         ("Ułóż kolejkę", "Otwórz playlistę z YouTube lub wyszukaj piosenki w aplikacji. Dodaj utwory i wybierz, co zagra dalej."),
+         ("Zaproś gości", "Pokaż kod QR z karty <i>Zaproś</i>. Goście w tej samej sieci skanują kod, wpisują imię i proponują piosenki z przeglądarki.")],
+    feat_h="Poznaj funkcje",
     groups=[
         ("▶ Gra YouTube – bez reklam", [
             "<b>Odtwarzanie bez reklam</b> w osadzonym silniku Firefoksa (GeckoView) z wbudowanym uBlock Origin. Bez konta Google i bez klucza API.",
@@ -212,8 +221,9 @@ T["pl"] = dict(
             "<b>Otwarte oprogramowanie</b> (AGPL-3.0). Użyte składniki: GeckoView, uBlock Origin, Ktor, Jetpack Compose i inne – lista w repozytorium.",
         ]),
     ],
-    shots_h="Zrzuty ekranu", shots_sub="Aplikacja gospodarza na telefonie i strona WWW, którą widzą goście i współhostowie.",
-    shots_app="Aplikacja na telefonie gospodarza", shots_web="Strona WWW dla gości i współhostów",
+    shots_h="Party Queue w akcji", shots_sub="Zobacz, co mogą zrobić gospodarz i goście.",
+    shots_app="Więcej zrzutów z Androida", shots_web="Więcej zrzutów z przeglądarki",
+    shot_close="Zamknij", shot_previous="Poprzedni", shot_next="Następny",
     cap=dict(
         queue=("Kolejka", "Teraz gra, głośność, kolejka i przycisk wyszukiwania."),
         search=("Wyszukiwanie", "Dwa przyciski ze strzałkami: jako następna albo na koniec."),
@@ -233,21 +243,22 @@ T["pl"] = dict(
         web_guest_search=("Gość proponuje piosenkę", "Decyduje host."),
         web_mobile=("Na telefonach", "Ta sama strona w układzie na telefon."),
     ),
-    inst_h="Instalacja",
-    inst_sub="Party Queue nie ma w Google Play, więc plik APK instalujesz sam. Zajmuje to minutę.",
+    inst_h="Zainstaluj plik APK",
+    inst_sub="Party Queue pobierasz bezpośrednio z GitHuba.",
     inst_steps=[
-        ("Pobierz APK na telefon", f"Zeskanuj kod QR powyżej aparatem telefonu albo otwórz na nim <a href=\"{APK}\">ten link</a>. Przeglądarka może ostrzec, że ten typ pliku może zaszkodzić urządzeniu – wybierz <i>Pobierz mimo to</i> / <i>Zachowaj</i>. Plik ma ok. 225 MB."),
+        ("Pobierz APK na telefon", f"Użyj kodu QR powyżej lub <a href=\"{APK}\">pobierz APK</a> w przeglądarce telefonu. Jeśli przeglądarka poprosi o potwierdzenie, wybierz <i>Pobierz mimo to</i> lub <i>Zachowaj</i>."),
         ("Zezwól na instalację", "Otwórz pobrany <code>party-queue.apk</code>. Jeśli Android zapyta, pozwól przeglądarce (albo menedżerowi plików) <i>Instalować nieznane aplikacje</i>: <i>Ustawienia → Aplikacje → Dostęp specjalny → Instalowanie nieznanych aplikacji</i>. Google Play Protect może napisać, że aplikacja nie była skanowana albo pochodzi od nieznanego dewelopera – wybierz <i>Więcej szczegółów → Zainstaluj mimo to</i>."),
-        ("Otwórz i dwa razy się zgódź", "Zezwól na powiadomienia (Android 13+; dzięki nim muzyka gra przy wyłączonym ekranie) i naciśnij <i>Pozwól</i> na pasku, który prosi o pozwolenie na pracę w tle."),
+        ("Zezwól na odtwarzanie w tle", "W Androidzie 13 lub nowszym zezwól na powiadomienia. Gdy aplikacja poprosi o zgodę na pracę w tle, wybierz <i>Pozwól</i>."),
         ("Połącz i zacznij imprezę", "Połącz telefon z Wi-Fi (albo włącz hotspot). Otwórz kartę <i>YouTube</i>, wybierz playlistę i pokaż kod QR z karty <i>Zaproś</i>. Goście muszą być w tej samej sieci."),
     ],
     verify_h="Sprawdź pobrany plik (opcjonalnie)",
+    copy="Kopiuj polecenia", copied="Skopiowano polecenia", copy_error="Zaznacz i skopiuj polecenia ręcznie.",
     verify_p="Każde wydanie ma plik z sumą kontrolną. Połóż oba pliki w jednym folderze i uruchom:",
     verify_cmds="# macOS / Linux\nshasum -a 256 -c party-queue.apk.sha256\n\n# Windows (PowerShell)\n(Get-FileHash party-queue.apk -Algorithm SHA256).Hash.ToLower()   # porównaj z plikiem .sha256\n\n# albo instalacja z komputera\nadb install -r party-queue.apk",
     upd_h="Aktualizacja",
     upd_sub="Nie ma sklepu, więc aktualizacje są ręczne – i równie proste.",
     upd_steps=[
-        ("Sprawdź, jaką masz wersję", "<i>Ustawienia → Aplikacje → Party Queue</i> pokazuje wersję na dole. Najnowsza jest na górze tej strony i na <a href=\"" + REPO + "/releases\">stronie wydań</a>."),
+        ("Sprawdź, jaką masz wersję", "<i>Ustawienia → Aplikacje → Party Queue</i> pokazuje wersję na dole. Najnowszą wersję znajdziesz w <a href=\"#download\">sekcji pobierania</a> lub na <a href=\"" + REPO + "/releases\">stronie wydań</a>."),
         ("Pobierz nowy APK i otwórz go", "Użyj tego samego kodu QR lub linku. Android zainstaluje go <b>na starej wersji</b>; kolejka, goście i ustawienia zostają."),
         ("Dowiaduj się o nowych wersjach", "Na GitHubie wybierz <i>Watch → Custom → Releases</i> w <a href=\"" + REPO + "\">repozytorium</a> albo zasubskrybuj <a href=\"" + REPO + "/releases.atom\">kanał wydań</a> w dowolnym czytniku."),
     ],
@@ -271,59 +282,66 @@ T["pl"] = dict(
     top="Do góry",
 )
 
-APP_ORDER = ["queue", "search", "proposals", "invite", "youtube", "panel", "panel_video", "light", "landscape"]
-WEB_ORDER = ["web_queue_dark", "web_queue_light", "web_search", "web_proposals", "web_guests", "web_guest_queue", "web_guest_search", "web_mobile"]
-WIDE = {"web_queue_dark", "web_queue_light", "web_mobile", "landscape"}
+FEATURED = ["queue", "invite", "web_guest_queue"]
+APP_ORDER = ["search", "proposals", "youtube", "panel", "panel_video", "light", "landscape"]
+WEB_ORDER = ["web_queue_dark", "web_queue_light", "web_search", "web_proposals", "web_guests", "web_guest_search", "web_mobile"]
 
 
 def screen_path(key):
     return f"assets/img/screens/{('app-' + key if not key.startswith('web_') else key).replace('_', '-')}.jpg"
 
 
+def screenshots(t, keys):
+    figures = []
+    for key in keys:
+        path = screen_path(key)
+        if not os.path.exists(os.path.join(ROOT, path)):
+            continue
+        title, description = map(html.escape, t["cap"][key])
+        shape = "wide" if key.startswith("web_") or key == "landscape" else "portrait"
+        figures.append(f'''
+<figure class="{shape}">
+  <a class="shot" href="../{path}">
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../{path}" alt=""></span>
+    <span class="shot-title">{title}</span>
+  </a>
+  <figcaption>{description}</figcaption>
+</figure>''')
+    return "".join(figures)
+
+
 def gallery(t):
-    out = []
-    app = [k for k in APP_ORDER if os.path.exists(os.path.join(ROOT, screen_path(k)))]
-    if app:
-        figs = "".join(
-            f'<figure><a href="../{screen_path(k)}"><img loading="lazy" src="../{screen_path(k)}" alt="{html.escape(t["cap"][k][0])}"></a>'
-            f'<figcaption><b>{html.escape(t["cap"][k][0])}</b>{html.escape(t["cap"][k][1])}</figcaption></figure>'
-            for k in app if k != "landscape")
-        land = ""
-        if "landscape" in app:
-            k = "landscape"
-            land = (f'<div class="gallery" style="margin-top:18px"><figure class="wide"><a href="../{screen_path(k)}"><img loading="lazy" src="../{screen_path(k)}" alt="{html.escape(t["cap"][k][0])}"></a>'
-                    f'<figcaption><b>{html.escape(t["cap"][k][0])}</b>{html.escape(t["cap"][k][1])}</figcaption></figure></div>')
-        out.append(f'<h3 style="margin:28px 0 14px">{t["shots_app"]}</h3><div class="phones">{figs}</div>{land}')
-    web = [k for k in WEB_ORDER if os.path.exists(os.path.join(ROOT, screen_path(k)))]
-    figs = "".join(
-        f'<figure class="{"wide" if k in WIDE else ""}"><a href="../{screen_path(k)}"><img loading="lazy" src="../{screen_path(k)}" alt="{html.escape(t["cap"][k][0])}"></a>'
-        f'<figcaption><b>{html.escape(t["cap"][k][0])}</b>{html.escape(t["cap"][k][1])}</figcaption></figure>'
-        for k in web)
-    out.append(f'<h3 style="margin:34px 0 14px">{t["shots_web"]}</h3><div class="gallery">{figs}</div>')
-    return "".join(out)
+    out = [f'<div class="gallery featured">{screenshots(t, FEATURED)}</div>']
+    for keys, label in ((APP_ORDER, t["shots_app"]), (WEB_ORDER, t["shots_web"])):
+        figures = screenshots(t, keys)
+        if figures:
+            out.append(f'<details class="more-shots"><summary>{label}</summary><div class="gallery">{figures}</div></details>')
+    return "\n".join(out)
+
+
+def steps(items, heading="h3"):
+    return "\n".join(f"<li><{heading}>{title}</{heading}><p>{description}</p></li>" for title, description in items)
 
 
 def page(t):
     L, O = t["lang"], t["other"]
-    nav = "".join(f'<a href="#{a}">{n}</a>' for a, n in t["nav"])
+    nav = "".join(f'<a href="#{anchor}">{label}</a>' for anchor, label in t["nav"])
+    themes = "".join(f'<option value="{value}">{label}</option>' for value, label in zip(("auto", "light", "dark"), t["theme"]))
     feats = "".join(
-        f'<div class="card"><h3>{g}</h3><ul>' + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>"
-        for g, items in t["groups"])
-    how = "".join(f"<li><b>{h}</b>{d}</li>" for h, d in t["how"])
-    inst = "".join(f"<li><b>{h}</b>{d}</li>" for h, d in t["inst_steps"])
-    upd = "".join(f"<li><b>{h}</b>{d}</li>" for h, d in t["upd_steps"])
+        f'<details><summary>{title}</summary><ul>' + "".join(f"<li>{item}</li>" for item in items) + "</ul></details>"
+        for title, items in t["groups"])
     links = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in t["dl_links"])
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
-    foot = " · ".join(f'<a href="{u}">{n}</a>' for n, u in t["foot_r"])
+    foot = "".join(f'<a href="{u}">{n}</a>' for n, u in t["foot_r"])
     hero_shot = "../assets/img/screens/web-queue-dark.jpg"
+    phone_shot = "../assets/img/screens/app-queue.jpg"
     return f'''<!doctype html>
-<html lang="{L}" data-theme="dark">
+<html lang="{L}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(t["title"])}</title>
 <meta name="description" content="{html.escape(t["desc"])}">
-<meta name="theme-color" content="#7c3aed">
 <link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
 <link rel="alternate" hreflang="en" href="{SITE}/en/">
 <link rel="alternate" hreflang="pl" href="{SITE}/pl/">
@@ -336,67 +354,127 @@ def page(t):
 <meta property="og:locale" content="{t["locale"]}">
 <meta property="og:image" content="{SITE}/assets/img/screens/web-queue-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/style.css?v={BUILD}">
+<script>
+  try {{
+    const theme = localStorage.getItem('pqTheme');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  }} catch {{}}
+</script>
+<link rel="stylesheet" href="../{STYLE}">
+<script src="../{SCRIPT}" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#top"><img src="../assets/img/icon.svg" alt="" width="34" height="34">Party Queue</a>
-  <nav class="main" aria-label="Menu">{nav}</nav>
-  <span class="sp"></span>
-  <button class="pillbtn" id="themeBtn" type="button" data-auto="{t["theme"][0]}" data-light="{t["theme"][1]}" data-dark="{t["theme"][2]}"><span aria-hidden="true">◐</span><span class="lb"> {t["theme"][0]}</span></button>
-  <a class="pillbtn flagbtn" href="../{O}/" hreflang="{O}" lang="{O}" data-lang="{O}" title="{t["other_name"]}" aria-label="{t["other_name"]}">{FLAG[O]}</a>
+<a class="skip" href="#top">{t["skip"]}</a>
+<header class="top"><div class="wrap header-inner">
+  <a class="brand" href="#top"><img src="../assets/img/icon.svg" alt="" width="36" height="36">Party Queue</a>
+  <nav class="main" aria-label="{t["nav_label"]}">{nav}</nav>
+  <div class="preferences">
+    <select id="theme" aria-label="{t["theme_label"]}" title="{t["theme_label"]}" hidden>{themes}</select>
+    <a class="language" href="../{O}/" hreflang="{O}" lang="{O}" data-lang="{O}">{t["other_name"]}</a>
+  </div>
 </div></header>
 
-<main id="top">
-<section class="hero"><div class="wrap grid">
-  <div>
+<main id="top" tabindex="-1">
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow">{t["eyebrow"]}</p>
     <h1>{t["h1"]}</h1>
     <p class="lead">{t["lead"]}</p>
     <div class="cta">
-      <a class="btn primary" href="{APK}">⬇ {t["dl_btn"]}</a>
-      <a class="btn small" href="{REPO}/releases">{t["all_rel"]}</a>
-      <a class="btn small" href="{REPO}">{t["src"]}</a>
+      <a class="btn primary" href="#download">{t["hero_dl"]} <span aria-hidden="true">↓</span></a>
+      <a class="btn secondary" href="#how">{t["hero_how"]}</a>
     </div>
-    <p class="meta" data-latest="{t["latest"]}">{t["latest_fallback"]}</p>
     <p class="meta">{t["req"]}</p>
   </div>
-  <div><img class="shot-hero" src="{hero_shot}" alt="Party Queue" width="1440" height="813"></div>
+  <a class="hero-art" href="#screens" aria-label="{t["shots_h"]}">
+    <img class="hero-web" src="{hero_shot}" alt="" width="1440" height="813" fetchpriority="high">
+    <img class="hero-phone" src="{phone_shot}" alt="" width="720" height="1400">
+  </a>
 </div></section>
 
-<section id="download"><div class="wrap">
-  <h2>{t["dl_h"]}</h2><p class="sub">{t["dl_sub"]}</p>
-  <div class="dl">
-    <div class="qr-main"><figure><img class="qr" src="../assets/img/qr-download.svg" alt="QR code: {APK}" width="230" height="230"><figcaption>{t["qr_main"]}</figcaption></figure></div>
+<section class="section how" id="how"><div class="wrap">
+  <h2>{t["how_h"]}</h2>
+  <p class="sub">{t["how_sub"]}</p>
+  <ol class="steps setup-steps" role="list">{steps(t["how"])}</ol>
+</div></section>
+
+<section class="section" id="download"><div class="wrap">
+  <div class="download-panel">
     <div>
-      <h3 style="margin-top:0">{t["dl_steps_h"]}</h3>
-      <ul>{links}</ul>
+      <h2>{t["dl_h"]}</h2>
+      <p class="sub">{t["dl_sub"]}</p>
+      <a class="btn primary" href="{APK}">{t["dl_btn"]} <span aria-hidden="true">↓</span></a>
+      <p class="meta" data-latest="{t["latest"]}" data-latest-no-size="{t["latest_no_size"]}">{t["latest_fallback"]}</p>
+      <ul class="link-list" role="list">{links}</ul>
     </div>
+    <figure class="download-qr">
+      <img src="../assets/img/qr-download.svg" alt="" width="164" height="164" loading="lazy">
+      <figcaption>{t["qr_main"]}</figcaption>
+    </figure>
+  </div>
+
+  <div id="install" class="reading install">
+    <h3>{t["inst_h"]}</h3>
+    <p class="sub">{t["inst_sub"]}</p>
+    <ol class="steps guide-steps" role="list">{steps(t["inst_steps"], "h4")}</ol>
+    <details class="verify">
+      <summary>{t["verify_h"]}</summary>
+      <p>{t["verify_p"]}</p>
+      <div class="copy-tools">
+        <button class="btn secondary" type="button" data-copy data-success="{t["copied"]}" data-error="{t["copy_error"]}" hidden>{t["copy"]}</button>
+        <span role="status"></span>
+      </div>
+      <pre><code>{html.escape(t["verify_cmds"])}</code></pre>
+    </details>
   </div>
 </div></section>
 
-<section id="how"><div class="wrap"><h2>{t["how_h"]}</h2><p class="sub">{t["how_sub"]}</p><ol class="steps">{how}</ol></div></section>
-
-<section id="features"><div class="wrap"><h2>{t["feat_h"]}</h2><p class="sub">{t["feat_sub"]}</p><div class="cards">{feats}</div></div></section>
-
-<section id="screens"><div class="wrap"><h2>{t["shots_h"]}</h2><p class="sub">{t["shots_sub"]}</p>{gallery(t)}</div></section>
-
-<section id="install"><div class="wrap"><h2>{t["inst_h"]}</h2><p class="sub">{t["inst_sub"]}</p><ol class="steps">{inst}</ol>
-  <h3 style="margin:30px 0 8px">{t["verify_h"]}</h3><p>{t["verify_p"]}</p><pre><code>{html.escape(t["verify_cmds"])}</code></pre>
+<section class="section screenshots" id="screens"><div class="wrap">
+  <h2>{t["shots_h"]}</h2>
+  <p class="sub">{t["shots_sub"]}</p>
+  {gallery(t)}
 </div></section>
 
-<section id="update"><div class="wrap"><h2>{t["upd_h"]}</h2><p class="sub">{t["upd_sub"]}</p><ol class="steps">{upd}</ol></div></section>
+<section class="section" id="features"><div class="wrap reading">
+  <h2>{t["feat_h"]}</h2>
+  <div class="disclosures">{feats}</div>
+</div></section>
 
-<section id="support"><div class="wrap"><div class="support">
-  <h2>{t["support_h"]}</h2><p>{t["support_p"]}</p>
-  <p><a class="btn primary" href="{SUPPORT}" rel="noopener">{t["support_btn"]}</a></p>
+<section class="section" id="update"><div class="wrap reading">
+  <h2>{t["upd_h"]}</h2>
+  <p class="sub">{t["upd_sub"]}</p>
+  <ol class="steps guide-steps" role="list">{steps(t["upd_steps"])}</ol>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap reading">
+  <h2>{t["faq_h"]}</h2>
+  <div class="disclosures">{faq}</div>
+</div></section>
+
+<section class="section" id="support"><div class="wrap"><div class="support">
+  <h2>{t["support_h"]}</h2>
+  <p>{t["support_p"]}</p>
+  <a class="btn secondary" href="{SUPPORT}">{t["support_btn"]}</a>
   <p class="meta">{t["support_note"]}</p>
 </div></div></section>
-
-<section id="faq"><div class="wrap"><h2>{t["faq_h"]}</h2>{faq}</div></section>
 </main>
 
-<footer><div class="wrap"><div>{t["foot_l"]}</div><div>{foot} · <a href="#top">{t["top"]}</a></div></div></footer>
-<script src="../assets/site.js?v={BUILD}"></script>
+<footer><div class="wrap">
+  <p>{t["foot_l"]}</p>
+  <div class="footer-links">{foot}<a href="#top">{t["top"]} ↑</a></div>
+</div></footer>
+
+<dialog id="shot-viewer" aria-label="{t["shots_h"]}">
+  <div class="viewer-toolbar">
+    <button class="btn secondary" type="button" data-previous>{t["shot_previous"]}</button>
+    <button class="btn secondary" type="button" data-next>{t["shot_next"]}</button>
+    <form method="dialog"><button class="btn secondary" autofocus>{t["shot_close"]}</button></form>
+  </div>
+  <figure>
+    <img alt="">
+    <figcaption aria-live="polite" aria-atomic="true"><strong></strong><span></span></figcaption>
+  </figure>
+</dialog>
 </body>
 </html>
 '''
@@ -421,29 +499,30 @@ with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
 <link rel="alternate" hreflang="x-default" href="{SITE}/">
 <meta property="og:title" content="Party Queue">
 <meta property="og:image" content="{SITE}/assets/img/screens/web-queue-dark.jpg">
-<style>
-body {{ margin:0; min-height:100vh; display:grid; place-items:center; background:#130a26; color:#f3ecff; font:18px/1.5 system-ui,sans-serif; text-align:center; padding:24px }}
-img {{ width:96px; height:96px; border-radius:26px; box-shadow:0 10px 34px #7c3aed77 }}
-h1 {{ margin:18px 0 6px; font-size:40px }}
-a.b {{ display:inline-block; margin:8px; padding:10px 14px; border-radius:18px; background:linear-gradient(120deg,#ff2e93,#7c3aed 55%,#22b8ff); line-height:0 }}
-.flag {{ width:84px; height:56px; border-radius:8px; box-shadow:0 0 0 2px #fff6; display:block }}
-</style>
-</head>
-<body>
-<div>
-  <img src="assets/img/icon.svg" alt="">
-  <h1>Party Queue</h1>
-  <p>One phone. One queue. Everyone's songs.<br>Jeden telefon. Jedna kolejka. Piosenki wszystkich.</p>
-  <p><a class="b" href="en/" hreflang="en" title="English" aria-label="English">{FLAG["en"].replace('width="30" height="20"', 'width="84" height="56"')}</a><a class="b" href="pl/" hreflang="pl" title="Polski" aria-label="Polski">{FLAG["pl"].replace('width="30" height="20"', 'width="84" height="56"')}</a></p>
-</div>
 <script>
-  // Go straight to the visitor's language (the choice made on a page is remembered).
-  try {{
-    var saved = localStorage.getItem('pqLang');
-    var l = saved || ((navigator.language || 'en').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
-    if (location.search.indexOf('choose') < 0) location.replace(l + '/');
-  }} catch (e) {{ /* the buttons above still work */ }}
+  const query = new URLSearchParams(location.search);
+  if (!query.has('choose')) {{
+    let saved;
+    try {{ saved = localStorage.getItem('pqLang'); }} catch {{}}
+    const language = saved === 'pl' || saved === 'en'
+      ? saved
+      : /^pl(?:-|$)/i.test(navigator.language) ? 'pl' : 'en';
+    location.replace(language + '/' + location.search + location.hash);
+  }}
 </script>
+<link rel="stylesheet" href="{STYLE}">
+</head>
+<body class="language-page">
+<main class="language-picker">
+  <img src="assets/img/icon.svg" alt="" width="80" height="80">
+  <h1>Party Queue</h1>
+  <p>One phone. One queue. Everyone’s songs.<br><span lang="pl">Jeden telefon. Jedna kolejka. Piosenki wszystkich.</span></p>
+  <div class="cta">
+    <a class="btn secondary" href="en/" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn secondary" href="pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a>
+  </div>
+</main>
+<script src="{SCRIPT}" defer></script>
 </body>
 </html>
 ''')
