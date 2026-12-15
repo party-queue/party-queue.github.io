@@ -1,52 +1,102 @@
 (() => {
   'use strict';
-  const safe = {
-    get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
-  };
-
-  // theme: auto → light → dark
   const root = document.documentElement;
-  const modes = ['auto', 'light', 'dark'];
-  let mode = modes.includes(safe.get('pqTheme')) ? safe.get('pqTheme') : 'auto';
-  const mq = matchMedia('(prefers-color-scheme: light)');
-  const btn = document.getElementById('themeBtn');
-  const labels = { auto: btn?.dataset.auto, light: btn?.dataset.light, dark: btn?.dataset.dark };
-  function apply() {
-    const light = mode === 'light' || (mode === 'auto' && mq.matches);
-    root.dataset.theme = light ? 'light' : 'dark';
-    if (btn) btn.innerHTML = '<span aria-hidden="true">' + { auto: '◐', light: '☀', dark: '☾' }[mode] + '</span><span class="lb"> ' + (labels[mode] || mode) + '</span>';
+
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
   }
-  btn?.addEventListener('click', () => { mode = modes[(modes.indexOf(mode) + 1) % 3]; safe.set('pqTheme', mode); apply(); });
-  mq.addEventListener?.('change', apply);
-  apply();
 
-  // remember the chosen language
-  document.querySelectorAll('a[data-lang]').forEach((a) => a.addEventListener('click', () => safe.set('pqLang', a.dataset.lang)));
-
-  // copy buttons
-  document.querySelectorAll('pre').forEach((pre) => {
-    const b = document.createElement('button');
-    b.className = 'copy'; b.type = 'button'; b.textContent = root.lang === 'pl' ? 'Kopiuj' : 'Copy';
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = root.lang === 'pl' ? 'Skopiowano' : 'Copied'; } catch { b.textContent = '!'; }
-      setTimeout(() => { b.textContent = root.lang === 'pl' ? 'Kopiuj' : 'Copy'; }, 1800);
+  const theme = document.querySelector('#theme');
+  if (theme) {
+    theme.value = root.dataset.theme || 'auto';
+    theme.hidden = false;
+    theme.addEventListener('change', () => {
+      if (theme.value === 'auto') delete root.dataset.theme;
+      else root.dataset.theme = theme.value;
+      remember('pqTheme', theme.value);
     });
-    pre.append(b);
+  }
+
+  document.querySelectorAll('a[data-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+      link.hash = location.hash;
+      remember('pqLang', link.dataset.lang);
+    });
   });
 
-  // newest version, straight from GitHub (the page works without it)
-  const out = document.querySelectorAll('[data-latest]');
-  if (out.length) {
-    fetch('https://api.github.com/repos/party-queue/party-queue/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((rel) => {
-        const apk = (rel.assets || []).find((a) => a.name === 'party-queue.apk') || (rel.assets || []).find((a) => /\.apk$/.test(a.name));
-        const date = new Date(rel.published_at).toLocaleDateString(root.lang === 'pl' ? 'pl-PL' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-        const mb = apk ? Math.round(apk.size / 1048576) : null;
-        out.forEach((el) => {
-          el.textContent = el.dataset.latest.replace('{v}', rel.tag_name.replace(/^v/, '')).replace('{date}', date).replace('{mb}', mb ?? '~225');
-        });
+  const copy = document.querySelector('[data-copy]');
+  if (copy && navigator.clipboard?.writeText) {
+    const source = copy.closest('details').querySelector('code');
+    const status = copy.parentElement.querySelector('[role="status"]');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        status.textContent = copy.dataset.success;
+      } catch {
+        status.textContent = copy.dataset.error;
+      }
+    });
+  }
+
+  const viewer = document.querySelector('#shot-viewer');
+  if (viewer?.showModal) {
+    const shots = [...document.querySelectorAll('.shot')];
+    const image = viewer.querySelector('img');
+    const title = viewer.querySelector('strong');
+    const description = viewer.querySelector('figcaption span');
+    let index = 0;
+    let opener;
+
+    function showShot(position) {
+      index = (position + shots.length) % shots.length;
+      const shot = shots[index];
+      image.src = shot.href;
+      title.textContent = shot.querySelector('.shot-title').textContent;
+      description.textContent = shot.closest('figure').querySelector('figcaption').textContent;
+    }
+
+    shots.forEach((shot, position) => {
+      shot.setAttribute('aria-haspopup', 'dialog');
+      shot.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = shot;
+        showShot(position);
+        viewer.showModal();
+      });
+    });
+
+    viewer.querySelector('[data-previous]').addEventListener('click', () => showShot(index - 1));
+    viewer.querySelector('[data-next]').addEventListener('click', () => showShot(index + 1));
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showShot(index + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    viewer.addEventListener('close', () => opener?.focus());
+  }
+
+  const latest = document.querySelector('[data-latest]');
+  if (latest) {
+    fetch('https://api.github.com/repos/party-queue/party-queue/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('Release lookup failed');
+        return response.json();
+      })
+      .then((release) => {
+        const apk = release.assets?.find((asset) => asset.name === 'party-queue.apk');
+        const date = new Date(release.published_at);
+        if (!release.tag_name || !Number.isFinite(date.getTime())) return;
+        const size = apk?.size;
+        const template = size > 0 ? latest.dataset.latest : latest.dataset.latestNoSize;
+        latest.textContent = template
+          .replace('{v}', release.tag_name.replace(/^v/, ''))
+          .replace('{date}', date.toLocaleDateString(root.lang === 'pl' ? 'pl-PL' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }))
+          .replace('{mb}', Math.round(size / 1048576));
       })
       .catch(() => {});
   }
