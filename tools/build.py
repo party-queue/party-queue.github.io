@@ -10,6 +10,7 @@ APK = REPO + "/releases/latest/download/party-queue.apk"
 SHA = REPO + "/releases/latest/download/party-queue.apk.sha256"
 SITE = "https://party-queue.github.io"
 SUPPORT = "https://suppi.pl/mleczakm"
+STORY = "https://mleczakm.github.io/blog/party-queue-jukebox-na-35-urodziny/"
 
 
 def versioned(path):
@@ -28,12 +29,12 @@ T["en"] = dict(
     lang="en", other="pl", other_name="Polski", locale="en_GB",
     title="Party Queue – a party jukebox for Android: YouTube without ads, guests add the songs",
     desc="Party Queue turns an Android phone into a party jukebox: ad-free YouTube, a queue everyone can add songs to from their own phone or laptop through a web page, no accounts. Free and open source.",
-    nav=[("how", "How it works"), ("download", "Install"), ("screens", "Screenshots"), ("faq", "FAQ")],
+    nav=[("how", "How it works"), ("screens", "Screenshots"), ("faq", "FAQ"), ("download", "Download")],
     nav_label="Page sections", skip="Skip to content",
     theme_label="Color theme", theme=("Auto", "Light", "Dark"),
-    eyebrow="The Android party jukebox",
+    eyebrow="For anyone hosting a party at home",
     h1="One phone.<br>One queue.<br><span>Everyone’s songs.</span>",
-    lead="Play YouTube without ads from one Android phone. Guests join in their browser and suggest songs. You choose what plays next.",
+    lead="The music no longer belongs to whoever is holding the phone. Guests suggest songs from their browser, you choose what plays next, and YouTube plays without ads.",
     hero_dl="Get the Android app", hero_how="See how it works",
     req="Android 10+ (arm64) for the host · Guests just need a browser",
     dl_h="Get Party Queue",
@@ -42,6 +43,18 @@ T["en"] = dict(
     latest="Version {v} · {date} · {mb} MB", latest_no_size="Version {v} · {date}",
     latest_fallback="APK · about 225 MB",
     dl_links=[("Release notes", REPO + "/releases"), ("SHA-256 checksum", SHA), ("Update instructions", "#update")],
+    why_h="Whoever holds the phone runs the music",
+    pains=["Someone skips a song halfway through, because the phone was within reach.",
+           "An ad cuts in at the best moment of the evening.",
+           "Everyone has a song in mind, but nobody wants to install an app or create an account for one night."],
+    story=["For my 35th birthday I wanted anyone to be able to walk up, add a song and see when it would play.",
+           "I couldn’t find an app that did this without accounts, installs for the guests and ads. So I built Party Queue in six days, from 7 to 12 October 2026."],
+    story_by="Michał Mleczko, author of Party Queue",
+    story_link=("Read how it was made (in Polish)", STORY),
+    reasons_h="Why not just a playlist?",
+    reasons=[("The next song is already waiting", "YouTube makes people who block ads wait 5–13 seconds for a video to start. Party Queue loads the next song in a second, hidden player, so you don’t hear the gap."),
+             ("Guests install nothing", "The host phone serves a web page on your local network. A guest scans the QR code, types a name and searches for a song."),
+             ("You have the last word", "Every suggestion waits for your approval. If you want to dance, make a friend a co-host with the same powers.")],
     how_h="How it works",
     how_sub="The host plays the music. Everyone helps fill the queue.",
     how=[("Set up the host phone", "Install Party Queue, connect the phone to your speakers, and join Wi-Fi or turn on its hotspot."),
@@ -137,16 +150,21 @@ T["en"] = dict(
     support_p="Party Queue is, and always will be, <b>completely free</b>: no ads, no paid features, no subscriptions, no accounts. I make it in my spare time. If you like what I do, you can buy me a coffee.",
     support_btn="☕ Buy me a coffee",
     support_note="Entirely optional – the app works the same for everyone.",
-    faq_h="Questions",
+    faq_h="Before you download",
     faq=[
+        ("Does it cost anything?", "No. There are no ads, paid features or subscriptions, and it will stay that way."),
+        ("Can I use an iPhone as the host?", "No – the host must be an Android phone (Android 10+, 64-bit). Guests can use any phone, tablet or computer with a browser."),
+        ("Can I trust an APK from outside the store?", "The <a href=\"" + REPO + "\">source code is open</a> (AGPL-3.0) and every release has a SHA-256 checksum you can compare. The app has no accounts, tracking or analytics. Android will still show a warning, because the file does not come from Google Play."),
+        ("Do I need a Google account or an API key?", "No. The app reads the same public pages a browser does."),
+        ("Can I use my private playlists?", "Public and unlisted playlists work without signing in. For a private one, sign in on the <i>YouTube</i> tab (experimental) – or set the playlist to <i>Unlisted</i> on YouTube, which is the easiest way."),
+        ("Are there ads?", "No, uBlock Origin is built in. If one ever slips through, please report it on GitHub."),
+        ("Is it legal?", "It is not affiliated with YouTube, Google or Mozilla. Using it may conflict with YouTube's Terms of Service; use it at your own risk and for private events."),
+    ],
+    help_h="If something goes wrong",
+    help=[
         ("Guests cannot open the page.", "Check that they are on the same Wi-Fi as the host phone, and use the address shown in the <i>Zaproś</i> tab – the phone's address can change after it reconnects. Some routers and guest networks isolate devices from each other; switch on the host phone's hotspot and join it instead."),
         ("The music stops when the screen turns off.", "Allow notifications and press <i>Pozwól</i> on the banner (battery optimisation off for the app). On some phones also set the app to <i>Unrestricted</i> battery use in the system settings."),
         ("A song does not start.", "Wait 20 seconds: the app then shows why under the player (no internet, Data Saver, sleep mode…). YouTube itself sometimes delays the start of a video; songs that cannot be played are skipped after 45 seconds."),
-        ("Can I use my private playlists?", "Public and unlisted playlists work without signing in. For a private one, sign in on the <i>YouTube</i> tab (experimental) – or set the playlist to <i>Unlisted</i> on YouTube, which is the easiest way."),
-        ("Do I need a Google account or an API key?", "No. The app reads the same public pages a browser does."),
-        ("Are there ads?", "No, uBlock Origin is built in. If one ever slips through, please report it on GitHub."),
-        ("Can I use an iPhone as the host?", "No – the host must be an Android phone (Android 10+, 64-bit). Guests can use any phone, tablet or computer with a browser."),
-        ("Is it legal?", "It is not affiliated with YouTube, Google or Mozilla. Using it may conflict with YouTube's Terms of Service; use it at your own risk and for private events."),
     ],
     foot_l="Party Queue is free software (AGPL-3.0). Not affiliated with YouTube, Google or Mozilla.",
     foot_r=[("☕ Buy me a coffee", SUPPORT), ("Source", REPO), ("Report a problem", REPO + "/issues"), ("Changelog", REPO + "/blob/main/CHANGELOG.md"), ("Organisation", "https://github.com/party-queue")],
@@ -157,12 +175,12 @@ T["pl"] = dict(
     lang="pl", other="en", other_name="English", locale="pl_PL",
     title="Party Queue – imprezowy jukebox na Androida: YouTube bez reklam, goście dodają piosenki",
     desc="Party Queue zamienia telefon z Androidem w imprezowy jukebox: YouTube bez reklam i kolejka, do której każdy dodaje piosenki z własnego telefonu lub laptopa przez stronę WWW. Bez kont. Darmowa i otwarta.",
-    nav=[("how", "Jak to działa"), ("download", "Instalacja"), ("screens", "Zrzuty ekranu"), ("faq", "Pytania")],
+    nav=[("how", "Jak to działa"), ("screens", "Zrzuty ekranu"), ("faq", "Pytania"), ("download", "Pobierz")],
     nav_label="Sekcje strony", skip="Przejdź do treści",
     theme_label="Motyw kolorystyczny", theme=("Auto", "Jasny", "Ciemny"),
-    eyebrow="Imprezowy jukebox na Androida",
+    eyebrow="Dla gospodarzy domówek i urodzin",
     h1="Jeden telefon.<br>Jedna kolejka.<br><span>Piosenki wszystkich.</span>",
-    lead="Odtwarzaj YouTube bez reklam z jednego telefonu z Androidem. Goście dołączają w przeglądarce i proponują utwory. Ty decydujesz, co zagra dalej.",
+    lead="Muzyką nie rządzi już ten, kto akurat trzyma telefon. Goście proponują piosenki z przeglądarki, Ty decydujesz, co zagra dalej, a YouTube gra bez reklam.",
     hero_dl="Pobierz na Androida", hero_how="Jak to działa",
     req="Dla gospodarza: Android 10+ (arm64) · Gościom wystarczy przeglądarka",
     dl_h="Pobierz Party Queue",
@@ -171,6 +189,18 @@ T["pl"] = dict(
     latest="Wersja {v} · {date} · {mb} MB", latest_no_size="Wersja {v} · {date}",
     latest_fallback="APK · ok. 225 MB",
     dl_links=[("Informacje o wydaniach", REPO + "/releases"), ("Suma kontrolna SHA-256", SHA), ("Jak zaktualizować", "#update")],
+    why_h="Muzyką rządzi ten, kto trzyma telefon",
+    pains=["Ktoś przełącza piosenkę w połowie, bo telefon leżał pod ręką.",
+           "Reklama wchodzi w najlepszym momencie wieczoru.",
+           "Każdy ma swoją propozycję, ale nikt nie chce instalować aplikacji i zakładać konta na jedną noc."],
+    story=["Na swoje 35. urodziny chciałem, żeby każdy mógł podejść, dorzucić piosenkę i zobaczyć, kiedy zagra.",
+           "Nie znalazłem aplikacji, która robiłaby to bez kont, instalowania u gości i reklam. Dlatego w sześć dni, od 7 do 12 października 2026, napisałem Party Queue."],
+    story_by="Michał Mleczko, autor Party Queue",
+    story_link=("Przeczytaj, jak powstało", STORY),
+    reasons_h="Dlaczego nie zwykła playlista?",
+    reasons=[("Następna piosenka już czeka", "YouTube każe osobom z blokadą reklam czekać 5–13 sekund na start filmu. Party Queue wczytuje następny utwór w drugim, ukrytym odtwarzaczu, więc tej przerwy nie słychać."),
+             ("Goście nic nie instalują", "Telefon gospodarza udostępnia stronę w sieci lokalnej. Gość skanuje kod QR, wpisuje imię i szuka piosenki."),
+             ("Ostatnie słowo należy do Ciebie", "Każda propozycja czeka na Twoją zgodę. Chcesz potańczyć? Zrób ze znajomej osoby współgospodarza z takimi samymi uprawnieniami.")],
     how_h="Jak to działa",
     how_sub="Gospodarz odtwarza muzykę, a wszyscy pomagają ułożyć kolejkę.",
     how=[("Przygotuj telefon gospodarza", "Zainstaluj Party Queue, podłącz telefon do głośników i połącz się z Wi-Fi lub włącz hotspot."),
@@ -266,16 +296,21 @@ T["pl"] = dict(
     support_p="Party Queue jest i zawsze będzie <b>w pełni darmowa</b>: bez reklam, bez płatnych funkcji, bez subskrypcji, bez kont. Robię ją w wolnym czasie. Jeśli podoba Ci się to, co robię, możesz postawić mi kawę.",
     support_btn="☕ Postaw mi kawę",
     support_note="Całkowicie dobrowolnie – aplikacja działa tak samo dla wszystkich.",
-    faq_h="Pytania",
+    faq_h="Zanim pobierzesz",
     faq=[
+        ("Czy to coś kosztuje?", "Nie. Nie ma reklam, płatnych funkcji ani subskrypcji i tak zostanie."),
+        ("Czy iPhone może być gospodarzem?", "Nie – gospodarzem musi być telefon z Androidem (10+, 64-bitowy). Goście mogą używać dowolnego telefonu, tabletu lub komputera z przeglądarką."),
+        ("Czy mogę zaufać plikowi APK spoza sklepu?", "<a href=\"" + REPO + "\">Kod źródłowy jest otwarty</a> (AGPL-3.0), a każde wydanie ma sumę kontrolną SHA-256, którą możesz porównać. Aplikacja nie ma kont, śledzenia ani analityki. Android i tak pokaże ostrzeżenie, bo plik nie pochodzi z Google Play."),
+        ("Czy potrzebuję konta Google albo klucza API?", "Nie. Aplikacja czyta te same publiczne strony co przeglądarka."),
+        ("Czy mogę używać prywatnych playlist?", "Playlisty publiczne i niepubliczne działają bez logowania. Dla prywatnej zaloguj się w karcie <i>YouTube</i> (eksperymentalnie) – albo ustaw playlistę na YouTube jako <i>Niepubliczną</i>, co jest najłatwiejsze."),
+        ("Czy są reklamy?", "Nie, uBlock Origin jest wbudowany. Jeśli któraś się przedrze, zgłoś to na GitHubie."),
+        ("Czy to legalne?", "Projekt nie jest powiązany z YouTube, Google ani Mozillą. Korzystanie z niego może naruszać regulamin YouTube; używasz go na własną odpowiedzialność i do prywatnych wydarzeń."),
+    ],
+    help_h="Gdy coś nie działa",
+    help=[
         ("Goście nie mogą otworzyć strony.", "Sprawdź, czy są w tym samym Wi-Fi co telefon gospodarza, i użyj adresu z karty <i>Zaproś</i> – adres telefonu może się zmienić po ponownym połączeniu. Niektóre routery i sieci dla gości izolują urządzenia od siebie; włącz hotspot na telefonie gospodarza i połącz się z nim."),
         ("Muzyka przestaje grać po wygaszeniu ekranu.", "Zezwól na powiadomienia i naciśnij <i>Pozwól</i> na pasku (wyłączona optymalizacja baterii dla aplikacji). Na niektórych telefonach ustaw też w ustawieniach systemu zużycie baterii aplikacji na <i>Bez ograniczeń</i>."),
         ("Piosenka nie startuje.", "Poczekaj 20 sekund: aplikacja pokaże wtedy pod odtwarzaczem powód (brak internetu, Oszczędzanie danych, tryb uśpienia…). YouTube sam czasem opóźnia start filmu; piosenki, których nie da się odtworzyć, są pomijane po 45 sekundach."),
-        ("Czy mogę używać prywatnych playlist?", "Playlisty publiczne i niepubliczne działają bez logowania. Dla prywatnej zaloguj się w karcie <i>YouTube</i> (eksperymentalnie) – albo ustaw playlistę na YouTube jako <i>Niepubliczną</i>, co jest najłatwiejsze."),
-        ("Czy potrzebuję konta Google albo klucza API?", "Nie. Aplikacja czyta te same publiczne strony co przeglądarka."),
-        ("Czy są reklamy?", "Nie, uBlock Origin jest wbudowany. Jeśli któraś się przedrze, zgłoś to na GitHubie."),
-        ("Czy iPhone może być gospodarzem?", "Nie – gospodarzem musi być telefon z Androidem (10+, 64-bitowy). Goście mogą używać dowolnego telefonu, tabletu lub komputera z przeglądarką."),
-        ("Czy to legalne?", "Projekt nie jest powiązany z YouTube, Google ani Mozillą. Korzystanie z niego może naruszać regulamin YouTube; używasz go na własną odpowiedzialność i do prywatnych wydarzeń."),
     ],
     foot_l="Party Queue to wolne oprogramowanie (AGPL-3.0). Niepowiązane z YouTube, Google ani Mozillą.",
     foot_r=[("☕ Postaw mi kawę", SUPPORT), ("Kod źródłowy", REPO), ("Zgłoś problem", REPO + "/issues"), ("Lista zmian", REPO + "/blob/main/CHANGELOG.md"), ("Organizacja", "https://github.com/party-queue")],
@@ -325,13 +360,16 @@ def steps(items, heading="h3"):
 
 def page(t):
     L, O = t["lang"], t["other"]
-    nav = "".join(f'<a href="#{anchor}">{label}</a>' for anchor, label in t["nav"])
+    nav = "".join(f'<a{" class=nav-cta" if anchor == "download" else ""} href="#{anchor}">{label}</a>' for anchor, label in t["nav"])
+    pains = "".join(f"<li>{item}</li>" for item in t["pains"])
+    story = "".join(f"<p>{item}</p>" for item in t["story"])
+    reasons = "".join(f"<li><h3>{title}</h3><p>{text}</p></li>" for title, text in t["reasons"])
     themes = "".join(f'<option value="{value}">{label}</option>' for value, label in zip(("auto", "light", "dark"), t["theme"]))
     feats = "".join(
         f'<details><summary>{title}</summary><ul>' + "".join(f"<li>{item}</li>" for item in items) + "</ul></details>"
         for title, items in t["groups"])
     links = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in t["dl_links"])
-    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
+    faq, trouble = ("".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t[key]) for key in ("faq", "help"))
     foot = "".join(f'<a href="{u}">{n}</a>' for n, u in t["foot_r"])
     hero_shot = "../assets/img/screens/web-queue-dark.jpg"
     phone_shot = "../assets/img/screens/app-queue.jpg"
@@ -392,10 +430,33 @@ def page(t):
   </a>
 </div></section>
 
+<section class="section why" id="why"><div class="wrap why-grid">
+  <div>
+    <h2>{t["why_h"]}</h2>
+    <ul class="pains" role="list">{pains}</ul>
+  </div>
+  <div class="story">
+    {story}
+    <p class="story-by">{t["story_by"]}</p>
+    <a href="{t["story_link"][1]}">{t["story_link"][0]}</a>
+  </div>
+</div></section>
+
 <section class="section how" id="how"><div class="wrap">
   <h2>{t["how_h"]}</h2>
   <p class="sub">{t["how_sub"]}</p>
   <ol class="steps setup-steps" role="list">{steps(t["how"])}</ol>
+</div></section>
+
+<section class="section" id="reasons"><div class="wrap">
+  <h2>{t["reasons_h"]}</h2>
+  <ul class="reasons" role="list">{reasons}</ul>
+</div></section>
+
+<section class="section screenshots" id="screens"><div class="wrap">
+  <h2>{t["shots_h"]}</h2>
+  <p class="sub">{t["shots_sub"]}</p>
+  {gallery(t)}
 </div></section>
 
 <section class="section" id="download"><div class="wrap">
@@ -429,10 +490,9 @@ def page(t):
   </div>
 </div></section>
 
-<section class="section screenshots" id="screens"><div class="wrap">
-  <h2>{t["shots_h"]}</h2>
-  <p class="sub">{t["shots_sub"]}</p>
-  {gallery(t)}
+<section class="section" id="faq"><div class="wrap reading">
+  <h2>{t["faq_h"]}</h2>
+  <div class="disclosures">{faq}</div>
 </div></section>
 
 <section class="section" id="features"><div class="wrap reading">
@@ -444,11 +504,9 @@ def page(t):
   <h2>{t["upd_h"]}</h2>
   <p class="sub">{t["upd_sub"]}</p>
   <ol class="steps guide-steps" role="list">{steps(t["upd_steps"])}</ol>
-</div></section>
 
-<section class="section" id="faq"><div class="wrap reading">
-  <h2>{t["faq_h"]}</h2>
-  <div class="disclosures">{faq}</div>
+  <h2 class="help-h" id="help">{t["help_h"]}</h2>
+  <div class="disclosures">{trouble}</div>
 </div></section>
 
 <section class="section" id="support"><div class="wrap"><div class="support">
