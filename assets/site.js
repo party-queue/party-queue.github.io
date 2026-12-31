@@ -137,7 +137,14 @@
     function setCinema(on) {
       document.body.classList.toggle('cinema', on);
       heroVideo.controls = on;
-      expandButton?.setAttribute('aria-pressed', String(on));
+      if (expandButton) {
+        expandButton.setAttribute('aria-pressed', String(on));
+        const label = on ? expandButton.dataset.closeLabel : expandButton.dataset.expandLabel;
+        if (label) {
+          expandButton.setAttribute('aria-label', label);
+          expandButton.title = label;
+        }
+      }
     }
 
     function toggleCinema() {

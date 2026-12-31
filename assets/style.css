@@ -301,6 +301,7 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.08; letter-spacing: -
 }
 .video-expand:hover { background: #743cff; }
 .video-expand .icon { width: 19px; height: 19px; }
+.video-expand .icon-close { display: none; }
 /* Cinema (theater) mode: the video takes the full page width, the rest dims. */
 body.cinema { overflow-x: clip; }
 body.cinema .hero-grid { display: block; }
@@ -319,6 +320,15 @@ body.cinema .hero-video video {
   cursor: default;
 }
 body.cinema .video-expand { bottom: 52px; }
+body.cinema .video-expand .icon-expand { display: none; }
+body.cinema .video-expand .icon-close { display: block; }
+body.cinema .video-expand {
+  width: 44px;
+  height: 44px;
+  border-color: transparent;
+  background: linear-gradient(110deg, #f229a8, #9432dc);
+}
+body.cinema .video-expand:hover { filter: brightness(1.15); background: linear-gradient(110deg, #f229a8, #9432dc); }
 body.cinema header.top,
 body.cinema main > section:not(.hero),
 body.cinema footer {

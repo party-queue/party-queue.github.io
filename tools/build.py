@@ -492,7 +492,7 @@ def page(t):
     <video autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-{L}.jpg" aria-label="{t["video_label"]}">
       <source src="../assets/video/promo-{L}.mp4" type="video/mp4">
     </video>
-    <button class="video-expand" type="button" aria-pressed="false" aria-label="{t["video_expand"]}" title="{t["video_expand"]}">{icon("expand")}</button>
+    <button class="video-expand" type="button" aria-pressed="false" aria-label="{t["video_expand"]}" title="{t["video_expand"]}" data-expand-label="{t["video_expand"]}" data-close-label="{t["shot_close"]}"><span class="icon-expand">{icon("expand")}</span><span class="icon-close">{icon("close")}</span></button>
   </div>
 </div></section>
 
