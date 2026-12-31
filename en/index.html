@@ -55,8 +55,8 @@
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
   } catch {}
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=0ff34755d2">
-<script src="../assets/site.js?v=a6ac550627" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=5eedbcae04">
+<script src="../assets/site.js?v=348d095118" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -87,6 +87,7 @@
     <video autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-en.jpg" aria-label="Party Queue in action — promo video">
       <source src="../assets/video/promo-en.mp4" type="video/mp4">
     </video>
+    <button class="video-expand" type="button" aria-pressed="false" aria-label="Enlarge video" title="Enlarge video"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg></button>
   </div>
 </div></section>
 
@@ -329,5 +330,6 @@ adb install -r party-queue.apk</code></pre>
     <figcaption aria-live="polite" aria-atomic="true"><strong></strong><span></span></figcaption>
   </figure>
 </dialog>
+
 </body>
 </html>

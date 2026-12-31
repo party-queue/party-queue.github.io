@@ -126,6 +126,42 @@
       .catch(() => {});
   }
 
+  // hero video cinema mode (like YouTube theater): click the video or its
+  // expand button to stretch it across the page while the rest dims;
+  // click again, press the button, Esc, or click outside the video to exit
+  const heroVideo = document.querySelector('.hero-video video');
+  if (heroVideo) {
+    const heroSection = document.querySelector('.hero');
+    const expandButton = document.querySelector('.video-expand');
+
+    function setCinema(on) {
+      document.body.classList.toggle('cinema', on);
+      heroVideo.controls = on;
+      expandButton?.setAttribute('aria-pressed', String(on));
+    }
+
+    function toggleCinema() {
+      setCinema(!document.body.classList.contains('cinema'));
+    }
+
+    expandButton?.addEventListener('click', toggleCinema);
+    // in cinema mode the video has controls, so only expand on click while small
+    heroVideo.addEventListener('click', () => {
+      if (!document.body.classList.contains('cinema')) toggleCinema();
+    });
+    heroSection?.addEventListener('click', (event) => {
+      if (document.body.classList.contains('cinema') && !event.target.closest('.hero-video')) {
+        setCinema(false);
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.classList.contains('cinema')) {
+        setCinema(false);
+        expandButton?.focus();
+      }
+    });
+  }
+
   // respect reduced-motion: leave the poster frame instead of autoplaying the hero video
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video[autoplay]').forEach((v) => v.pause());

@@ -280,7 +280,51 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.08; letter-spacing: -
   border-radius: 18px;
   background: #0d0b15;
   box-shadow: 0 24px 60px #09031e40, 0 0 0 1px var(--line);
+  cursor: pointer;
 }
+.video-expand {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #12081ecc;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #00000055;
+}
+.video-expand:hover { background: #743cff; }
+.video-expand .icon { width: 19px; height: 19px; }
+/* Cinema (theater) mode: the video takes the full page width, the rest dims. */
+body.cinema { overflow-x: clip; }
+body.cinema .hero-grid { display: block; }
+body.cinema .hero-copy { display: none; }
+body.cinema .hero-video {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  aspect-ratio: auto;
+}
+body.cinema .hero-video video {
+  height: min(86dvh, 56.25vw);
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+  cursor: default;
+}
+body.cinema .video-expand { bottom: 52px; }
+body.cinema header.top,
+body.cinema main > section:not(.hero),
+body.cinema footer {
+  opacity: .3;
+  filter: saturate(.6);
+}
+header.top, main > section, footer { transition: opacity .3s ease; }
 #reasons { border-block: 1px solid var(--line); background: var(--section); }
 .reasons {
   display: grid;

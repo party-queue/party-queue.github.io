@@ -40,6 +40,7 @@ T["en"] = dict(
     lead="Guests scan a QR code to request YouTube songs from their phones. You pick what plays next, without ads.",
     hero_dl="Get the Android app", hero_how="How it works",
     video_label="Party Queue in action — promo video",
+    video_expand="Enlarge video",
     req="Android 10+ (arm64)", free="Free and open source",
     dl_h="Get Party Queue",
     dl_sub="Download the APK on the Android phone or tablet that will play the music.",
@@ -190,6 +191,7 @@ T["pl"] = dict(
     lead="Goście skanują kod QR i proponują utwory z YouTube na swoich telefonach. Ty wybierasz, co zagra dalej. Bez reklam.",
     hero_dl="Pobierz na Androida", hero_how="Jak to działa",
     video_label="Party Queue w akcji — film promocyjny",
+    video_expand="Powiększ film",
     req="Android 10+ (arm64)", free="Za darmo i z otwartym kodem",
     dl_h="Pobierz Party Queue",
     dl_sub="Pobierz plik APK na telefon lub tablet z Androidem, z którego będziesz odtwarzać muzykę.",
@@ -490,6 +492,7 @@ def page(t):
     <video autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-{L}.jpg" aria-label="{t["video_label"]}">
       <source src="../assets/video/promo-{L}.mp4" type="video/mp4">
     </video>
+    <button class="video-expand" type="button" aria-pressed="false" aria-label="{t["video_expand"]}" title="{t["video_expand"]}">{icon("expand")}</button>
   </div>
 </div></section>
 
@@ -597,6 +600,7 @@ def page(t):
     <figcaption aria-live="polite" aria-atomic="true"><strong></strong><span></span></figcaption>
   </figure>
 </dialog>
+
 </body>
 </html>
 '''
