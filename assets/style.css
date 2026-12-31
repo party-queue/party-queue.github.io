@@ -269,6 +269,10 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.08; letter-spacing: -
 }
 .hero-video { aspect-ratio: 16 / 9; }
 .hero-video video {
+  /* Above the .hero-art::before soundwave/glow layer, which would
+     otherwise paint over the video (the old phone art was positioned). */
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
