@@ -304,6 +304,7 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.08; letter-spacing: -
 /* Cinema (theater) mode: the video takes the full page width, the rest dims. */
 body.cinema { overflow-x: clip; }
 body.cinema .hero-grid { display: block; }
+body.cinema .hero-art::before { display: none; }
 body.cinema .hero-copy { display: none; }
 body.cinema .hero-video {
   width: 100vw;
