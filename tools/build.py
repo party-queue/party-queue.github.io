@@ -65,7 +65,7 @@ T["en"] = dict(
     how_sub="The host plays the music. Guests only need a browser and the same Wi-Fi network.",
     how=[("Set up the host phone", "Install Party Queue, connect the phone to your speakers, and join Wi-Fi or turn on its hotspot."),
          ("Start the queue", "Open a YouTube playlist or search for songs in the app. Add tracks and choose what plays next."),
-         ("Invite your guests", "Show the QR code in <i>Zaproś</i> (Invite). Guests on the same network scan it, enter a name, and suggest songs from their browser.")],
+         ("Invite your guests", "Show the QR code in the <i>Invite</i> tab. Guests on the same network scan it, enter a name, and suggest songs from their browser.")],
     feat_h="Explore the features",
     groups=[
         ("Plays YouTube – without ads", [
@@ -80,18 +80,18 @@ T["en"] = dict(
             "Cookie banners are rejected automatically; the queue survives restarts (it comes back paused).",
         ]),
         ("A queue you control", [
-            "<b>Playlists:</b> open any public or unlisted YouTube playlist and press <i>Ustaw jako aktualną playlistę</i> (Set as current playlist). Songs keep YouTube's order (shuffle is a switch); the first ~100 songs are loaded. YouTube Mixes can be imported from a video page. Private playlists work after signing in (experimental – setting the list to <i>Unlisted</i> is the easy way).",
-            "<b>Search in the app:</b> <i>Szukaj piosenki do dodania</i> opens a full-screen search (title, artist or a pasted link). Every result has two icon buttons – an arrow to the top of a list (<b>play next</b>) and an arrow to the bottom (<b>end of the queue</b>). The search stays open so you can add several songs in a row.",
+            "<b>Playlists:</b> open any public or unlisted YouTube playlist and press <i>Set as current playlist</i>. Songs keep YouTube's order (shuffle is a switch); the first ~100 songs are loaded. YouTube Mixes can be imported from a video page. Private playlists work after signing in (experimental – setting the list to <i>Unlisted</i> is the easy way).",
+            "<b>Search in the app:</b> the <i>Add a song</i> button opens a full-screen search (title, artist or a pasted link). Every result has two icon buttons – an arrow to the top of a list (<b>play next</b>) and an arrow to the bottom (<b>end of the queue</b>). The search stays open so you can add several songs in a row.",
             "<b>YouTube tab:</b> the real mobile YouTube with an <b>address bar</b> (type a search or paste a video or playlist link). The page fills the screen – the app's bars scroll away with it. The round <b>+</b> button is grey while the page has nothing to add; on a playlist or video it slides up a panel (playlist: shuffle and <i>set as current</i>; video: <i>next</i> / <i>end of the queue</i>) that goes away again.",
-            "<b>Gestures on the queue:</b> tap a song to move it to the top, swipe right to play it now, swipe left to remove it, hold and drag to reorder (the list scrolls at the edges). A gentle hint wiggles the first row now and then. <i>Wyczyść</i> clears the queue (after asking); <i>Powtarzaj</i> (repeat) refills it from the playlist.",
-            "<b>Proposals</b> from guests wait in the <i>Propozycje</i> tab. Approve each as <b>next</b> or <b>at the end</b>, or reject it.",
+            "<b>Gestures on the queue:</b> tap a song to move it to the top, swipe right to play it now, swipe left to remove it, hold and drag to reorder (the list scrolls at the edges). A gentle hint wiggles the first row now and then. <i>Clear</i> clears the queue (after asking); <i>Repeat</i> refills it from the playlist.",
+            "<b>Proposals</b> from guests wait in the <i>Proposals</i> tab. Approve each as <b>next</b> or <b>at the end</b>, or reject it.",
             "Thumbnails everywhere; long titles scroll slowly so you can read them (they stand still if you turned animations off in Android).",
         ]),
         ("Guests join with a link, not an app", [
-            "The phone serves a <b>web page on the local network</b> (<code>http://192.168.x.x:8080/</code>). The <i>Zaproś</i> tab shows its <b>QR code</b>, the address, <i>Udostępnij link</i> (share) and <i>Kopiuj</i> (copy), and lets you choose the network if the phone has several.",
+            "The phone serves a <b>web page on the local network</b> (<code>http://192.168.x.x:8080/</code>). The <i>Invite</i> tab shows its <b>QR code</b>, the address, the <i>Share link</i> and <i>Copy</i> buttons, and lets you choose the network if the phone has several.",
             "A guest types a <b>name</b> and is in – no code, no account, nothing to install. Works on phones, tablets and computers.",
             "Guests see the <b>live queue</b> and what is playing, <b>search YouTube</b>, <b>propose songs</b> (up to 5 waiting, no duplicates), follow their proposals and can <b>ask for host rights</b>.",
-            "You can close the door (<i>Przyjmuj nowych gości</i>), see who is online, remove anyone, and <b>make any guest a co-host</b> with one tap – no request needed. Their page reloads into host mode; take it back whenever you like.",
+            "You can close the door (the <i>Accept new guests</i> switch), see who is online, remove anyone, and <b>make any guest a co-host</b> with one tap – no request needed. Their page reloads into host mode; take it back whenever you like.",
             "If your router isolates Wi-Fi clients, use the phone's hotspot.",
         ]),
         ("Run it from a laptop or another phone", [
@@ -138,8 +138,8 @@ T["en"] = dict(
     inst_steps=[
         ("Download the APK on the phone", f"Use the QR code above or <a href=\"{APK}\">download the APK</a> in the phone’s browser. Check that the download comes from the official GitHub release."),
         ("Allow the installation", "Open the downloaded <code>party-queue.apk</code>. If asked, go to <i>Settings → Apps → Special access → Install unknown apps</i> and allow installation from your browser or file manager. Only continue if you trust the source. You can revoke this permission afterwards."),
-        ("Allow background playback", "Allow notifications on Android 13 and newer, then tap <i>Pozwól</i> (Allow) when the app asks to run in the background."),
-        ("Connect and start the party", "Join the phone to Wi-Fi (or switch on its hotspot). Open the <i>YouTube</i> tab, pick a playlist, then show the QR code from the <i>Zaproś</i> tab. Guests must be on the same network."),
+        ("Allow background playback", "Allow notifications on Android 13 and newer, then tap <i>Allow</i> when the app asks to run in the background."),
+        ("Connect and start the party", "Join the phone to Wi-Fi (or switch on its hotspot). Open the <i>YouTube</i> tab, pick a playlist, then show the QR code from the <i>Invite</i> tab. Guests must be on the same network."),
     ],
     verify_h="Check the download (optional)",
     copy="Copy commands", copied="Commands copied", copy_error="Select and copy the commands manually.",
@@ -168,8 +168,8 @@ T["en"] = dict(
     ],
     help_h="If something goes wrong",
     help=[
-        ("Guests cannot open the page.", "Check that they are on the same Wi-Fi as the host phone, and use the address shown in the <i>Zaproś</i> tab – the phone's address can change after it reconnects. Some routers and guest networks isolate devices from each other; switch on the host phone's hotspot and join it instead."),
-        ("The music stops when the screen turns off.", "Allow notifications and press <i>Pozwól</i> on the banner (battery optimisation off for the app). On some phones also set the app to <i>Unrestricted</i> battery use in the system settings."),
+        ("Guests cannot open the page.", "Check that they are on the same Wi-Fi as the host phone, and use the address shown in the <i>Invite</i> tab – the phone's address can change after it reconnects. Some routers and guest networks isolate devices from each other; switch on the host phone's hotspot and join it instead."),
+        ("The music stops when the screen turns off.", "Allow notifications and press <i>Allow</i> on the banner (battery optimisation off for the app). On some phones also set the app to <i>Unrestricted</i> battery use in the system settings."),
         ("A song does not start.", "Wait 20 seconds: the app then shows why under the player (no internet, Data Saver, sleep mode…). YouTube itself sometimes delays the start of a video; songs that cannot be played are skipped after 45 seconds."),
     ],
     foot_l="Party Queue is free software (AGPL-3.0). Not affiliated with YouTube, Google or Mozilla.",
