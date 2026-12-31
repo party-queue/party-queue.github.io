@@ -22,6 +22,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Party Queue na Androida. Jeden telefon. Jedna kolejka. Wasze piosenki. Ekran aplikacji obok płyty winylowej.">
+<meta property="og:video" content="https://party-queue.github.io/assets/video/promo-pl.mp4">
+<meta property="og:video:type" content="video/mp4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Party Queue – Jukebox na Androida z YouTube bez reklam">
 <meta name="twitter:description" content="Zamień telefon z Androidem w darmową szafę grającą. Goście skanują kod QR i proponują utwory z YouTube w przeglądarce. Ty wybierasz, co zagra. Bez reklam.">
@@ -53,8 +55,8 @@
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
   } catch {}
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=3fb58de46e">
-<script src="../assets/site.js?v=434bdf0ac3" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=899935b9d9">
+<script src="../assets/site.js?v=a6ac550627" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Przejdź do treści</a>
@@ -81,10 +83,11 @@
     </div>
     <p class="meta">Android 10+ (arm64) <span>·</span> <a href="https://github.com/party-queue/party-queue">Za darmo i z otwartym kodem</a></p>
   </div>
-  <a class="hero-art" href="#screens" aria-label="Party Queue w akcji">
-    <span class="record"></span>
-    <span class="phone"><img src="../assets/img/screens/app-queue.jpg" alt="Teraz gra, głośność, kolejka i przycisk wyszukiwania." width="720" height="1400" fetchpriority="high"></span>
-  </a>
+  <div class="hero-art hero-video">
+    <video autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-pl.jpg" aria-label="Party Queue w akcji — film promocyjny">
+      <source src="../assets/video/promo-pl.mp4" type="video/mp4">
+    </video>
+  </div>
 </div></section>
 
 <section id="reasons"><div class="wrap">

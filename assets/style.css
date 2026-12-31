@@ -267,6 +267,16 @@ h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.08; letter-spacing: -
   background: linear-gradient(#ddd, #61586c 10%, #332843);
   box-shadow: 0 13cqw #332843;
 }
+.hero-video { aspect-ratio: 16 / 9; }
+.hero-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+  background: #0d0b15;
+  box-shadow: 0 24px 60px #09031e40, 0 0 0 1px var(--line);
+}
 #reasons { border-block: 1px solid var(--line); background: var(--section); }
 .reasons {
   display: grid;

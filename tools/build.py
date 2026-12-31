@@ -39,6 +39,7 @@ T["en"] = dict(
     h1="One phone.<br>One queue.<br><span>Everyone’s songs.</span>",
     lead="Guests scan a QR code to request YouTube songs from their phones. You pick what plays next, without ads.",
     hero_dl="Get the Android app", hero_how="How it works",
+    video_label="Party Queue in action — promo video",
     req="Android 10+ (arm64)", free="Free and open source",
     dl_h="Get Party Queue",
     dl_sub="Download the APK on the Android phone or tablet that will play the music.",
@@ -188,6 +189,7 @@ T["pl"] = dict(
     h1="Jeden telefon.<br>Jedna kolejka.<br><span>Wasze piosenki.</span>",
     lead="Goście skanują kod QR i proponują utwory z YouTube na swoich telefonach. Ty wybierasz, co zagra dalej. Bez reklam.",
     hero_dl="Pobierz na Androida", hero_how="Jak to działa",
+    video_label="Party Queue w akcji — film promocyjny",
     req="Android 10+ (arm64)", free="Za darmo i z otwartym kodem",
     dl_h="Pobierz Party Queue",
     dl_sub="Pobierz plik APK na telefon lub tablet z Androidem, z którego będziesz odtwarzać muzykę.",
@@ -402,6 +404,8 @@ def metadata(t):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{alt}">
+<meta property="og:video" content="{SITE}/assets/video/promo-{L}.mp4">
+<meta property="og:video:type" content="video/mp4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -482,10 +486,11 @@ def page(t):
     </div>
     <p class="meta">{t["req"]} <span>·</span> <a href="{REPO}">{t["free"]}</a></p>
   </div>
-  <a class="hero-art" href="#screens" aria-label="{t["shots_h"]}">
-    <span class="record"></span>
-    <span class="phone"><img src="../{screen_path("queue")}" alt="{html.escape(t["cap"]["queue"][1])}" width="720" height="1400" fetchpriority="high"></span>
-  </a>
+  <div class="hero-art hero-video">
+    <video autoplay muted loop playsinline preload="metadata" poster="../assets/video/poster-{L}.jpg" aria-label="{t["video_label"]}">
+      <source src="../assets/video/promo-{L}.mp4" type="video/mp4">
+    </video>
+  </div>
 </div></section>
 
 <section id="reasons"><div class="wrap">

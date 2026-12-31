@@ -125,4 +125,9 @@
       })
       .catch(() => {});
   }
+
+  // respect reduced-motion: leave the poster frame instead of autoplaying the hero video
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach((v) => v.pause());
+  }
 })();
