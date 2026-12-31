@@ -3,154 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Party Queue – a party jukebox for Android: YouTube without ads, guests add the songs</title>
-<meta name="description" content="Party Queue turns an Android phone into a party jukebox: ad-free YouTube, a queue everyone can add songs to from their own phone or laptop through a web page, no accounts. Free and open source.">
-<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<title>Party Queue – Free YouTube party jukebox for Android</title>
+<meta name="description" content="Turn your Android phone into a free party jukebox. Guests scan a QR code to request YouTube songs in their browser. You approve the queue and play music ad-free.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://party-queue.github.io/en/">
 <link rel="alternate" hreflang="en" href="https://party-queue.github.io/en/">
 <link rel="alternate" hreflang="pl" href="https://party-queue.github.io/pl/">
 <link rel="alternate" hreflang="x-default" href="https://party-queue.github.io/">
-<link rel="canonical" href="https://party-queue.github.io/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Party Queue – a party jukebox for Android: YouTube without ads, guests add the songs">
-<meta property="og:description" content="Party Queue turns an Android phone into a party jukebox: ad-free YouTube, a queue everyone can add songs to from their own phone or laptop through a web page, no accounts. Free and open source.">
+<meta property="og:site_name" content="Party Queue">
+<meta property="og:title" content="Party Queue – Free YouTube party jukebox for Android">
+<meta property="og:description" content="Turn your Android phone into a free party jukebox. Guests scan a QR code to request YouTube songs in their browser. You approve the queue and play music ad-free.">
 <meta property="og:url" content="https://party-queue.github.io/en/">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://party-queue.github.io/assets/img/screens/web-queue-dark.jpg">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image" content="https://party-queue.github.io/assets/img/party-queue-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Party Queue for Android. One phone. One queue. Everyone’s songs. The app beside a vinyl record.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Party Queue – Free YouTube party jukebox for Android">
+<meta name="twitter:description" content="Turn your Android phone into a free party jukebox. Guests scan a QR code to request YouTube songs in their browser. You approve the queue and play music ad-free.">
+<meta name="twitter:image" content="https://party-queue.github.io/assets/img/party-queue-en.jpg">
+<meta name="twitter:image:alt" content="Party Queue for Android. One phone. One queue. Everyone’s songs. The app beside a vinyl record.">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Party Queue",
+  "description": "Turn your Android phone into a free party jukebox. Guests scan a QR code to request YouTube songs in their browser. You approve the queue and play music ad-free.",
+  "url": "https://party-queue.github.io/en/",
+  "image": "https://party-queue.github.io/assets/img/party-queue-en.jpg",
+  "screenshot": "https://party-queue.github.io/assets/img/screens/app-queue.jpg",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Android 10+",
+  "downloadUrl": "https://github.com/party-queue/party-queue/releases/latest/download/party-queue.apk",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "PLN"
+  }
+}</script>
 <script>
   try {
     const theme = localStorage.getItem('pqTheme');
     if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
   } catch {}
 </script>
-<link rel="stylesheet" href="../assets/style.css?v=95c7716d92">
-<script src="../assets/site.js?v=bd93233a68" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=3fb58de46e">
+<script src="../assets/site.js?v=434bdf0ac3" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <header class="top"><div class="wrap header-inner">
   <a class="brand" href="#top"><img src="../assets/img/icon.svg" alt="" width="36" height="36">Party Queue</a>
-  <nav class="main" aria-label="Page sections"><a href="#how">How it works</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a><a class=nav-cta href="#download">Download</a></nav>
   <div class="preferences">
-    <select id="theme" aria-label="Color theme" title="Color theme" hidden><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
-    <a class="language" href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a>
+    <a class="language" href="../pl/" hreflang="pl" lang="pl" aria-label="PL – Polski" title="Polski" data-lang="pl"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#globe"/></svg>PL</a>
+    <label class="theme" hidden><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="theme" aria-label="Color theme" title="Color theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <a class="btn primary nav-cta" href="#download"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#download"/></svg>Download</a>
+    <button class="menu" type="button" aria-label="Page sections" aria-controls="navigation" aria-expanded="false" hidden><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
   </div>
+  <nav class="main" id="navigation" aria-label="Page sections"><a href="#how">How it works</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a><a href="#features">Features</a><a class="mobile-download" href="#download">Download</a></nav>
 </div></header>
 
 <main id="top" tabindex="-1">
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="eyebrow">For anyone hosting a party at home</p>
+    <p class="eyebrow"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#wave"/></svg>Party jukebox for Android</p>
     <h1>One phone.<br>One queue.<br><span>Everyone’s songs.</span></h1>
-    <p class="lead">The music no longer belongs to whoever is holding the phone. Guests suggest songs from their browser, you choose what plays next, and YouTube plays without ads.</p>
+    <p class="lead">Guests scan a QR code to request YouTube songs from their phones. You pick what plays next, without ads.</p>
     <div class="cta">
-      <a class="btn primary" href="#download">Get the Android app <span aria-hidden="true">↓</span></a>
-      <a class="btn secondary" href="#how">See how it works</a>
+      <a class="btn primary" href="#download"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#android"/></svg>Get the Android app</a>
+      <a class="btn secondary" href="#how"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>How it works</a>
     </div>
-    <p class="meta">Android 10+ (arm64) for the host · Guests just need a browser</p>
+    <p class="meta">Android 10+ (arm64) <span>·</span> <a href="https://github.com/party-queue/party-queue">Free and open source</a></p>
   </div>
   <a class="hero-art" href="#screens" aria-label="Party Queue in action">
-    <img class="hero-web" src="../assets/img/screens/web-queue-dark.jpg" alt="" width="1440" height="813" fetchpriority="high">
-    <img class="hero-phone" src="../assets/img/screens/app-queue.jpg" alt="" width="720" height="1400">
+    <span class="record"></span>
+    <span class="phone"><img src="../assets/img/screens/app-queue.jpg" alt="Now playing with volume, the queue and the search button." width="720" height="1400" fetchpriority="high"></span>
   </a>
 </div></section>
 
-<section class="section why" id="why"><div class="wrap why-grid">
-  <div>
-    <h2>Whoever holds the phone runs the music</h2>
-    <ul class="pains" role="list"><li>Someone skips a song halfway through, because the phone was within reach.</li><li>An ad cuts in at the best moment of the evening.</li><li>Everyone has a song in mind, but nobody wants to install an app or create an account for one night.</li></ul>
-  </div>
-  <div class="story">
-    <p>For my 35th birthday I wanted anyone to be able to walk up, add a song and see when it would play.</p><p>I couldn’t find an app that did this without accounts, installs for the guests and ads. So I built Party Queue in six days, from 7 to 12 October 2026.</p>
-    <p class="story-by">Michał Mleczko, author of Party Queue</p>
-    <a href="https://mleczakm.github.io/blog/party-queue-jukebox-na-35-urodziny/">Read how it was made (in Polish)</a>
-  </div>
+<section id="reasons"><div class="wrap">
+  <h2 class="sr-only">Why Party Queue?</h2>
+  <ul class="reasons" role="list"><li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#qr"/></svg><div><h3>Guests install nothing</h3><p>Scan the QR code, enter a name and request songs in any browser.</p></div></li><li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#list"/></svg><div><h3>You control the queue</h3><p>Approve each song, change the order or let a friend co-host.</p></div></li><li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#music"/></svg><div><h3>Ad-free YouTube</h3><p>The next track loads while the current one plays, even with the screen off.</p></div></li></ul>
 </div></section>
 
 <section class="section how" id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="sub">The host plays the music. Everyone helps fill the queue.</p>
+  <p class="sub">The host plays the music. Guests only need a browser and the same Wi-Fi network.</p>
   <ol class="steps setup-steps" role="list"><li><h3>Set up the host phone</h3><p>Install Party Queue, connect the phone to your speakers, and join Wi-Fi or turn on its hotspot.</p></li>
 <li><h3>Start the queue</h3><p>Open a YouTube playlist or search for songs in the app. Add tracks and choose what plays next.</p></li>
 <li><h3>Invite your guests</h3><p>Show the QR code in <i>Zaproś</i> (Invite). Guests on the same network scan it, enter a name, and suggest songs from their browser.</p></li></ol>
 </div></section>
 
-<section class="section" id="reasons"><div class="wrap">
-  <h2>Why not just a playlist?</h2>
-  <ul class="reasons" role="list"><li><h3>The next song is already waiting</h3><p>YouTube makes people who block ads wait 5–13 seconds for a video to start. Party Queue loads the next song in a second, hidden player, so you don’t hear the gap.</p></li><li><h3>Guests install nothing</h3><p>The host phone serves a web page on your local network. A guest scans the QR code, types a name and searches for a song.</p></li><li><h3>You have the last word</h3><p>Every suggestion waits for your approval. If you want to dance, make a friend a co-host with the same powers.</p></li></ul>
-</div></section>
-
 <section class="section screenshots" id="screens"><div class="wrap">
   <h2>Party Queue in action</h2>
-  <p class="sub">See what the host and guests can do.</p>
+  <p class="sub">Select a screenshot to enlarge it. The app interface is in Polish.</p>
   <div class="gallery featured">
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-queue.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-queue.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-queue.jpg" alt="Now playing with volume, the queue and the search button."></span>
     <span class="shot-title">The queue</span>
   </a>
   <figcaption>Now playing with volume, the queue and the search button.</figcaption>
 </figure>
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-invite.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-invite.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-invite.jpg" alt="The QR code opens the guest page; promote guests to co-hosts."></span>
     <span class="shot-title">Invite</span>
   </a>
   <figcaption>The QR code opens the guest page; promote guests to co-hosts.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-guest-queue.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-guest-queue.jpg" alt=""></span>
-    <span class="shot-title">A guest&#x27;s view</span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-guest-queue.jpg" alt="The live queue and what is playing."></span>
+    <span class="shot-title">The guest queue</span>
   </a>
   <figcaption>The live queue and what is playing.</figcaption>
 </figure></div>
 <details class="more-shots"><summary>More Android screenshots</summary><div class="gallery">
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-search.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-search.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-search.jpg" alt="Two arrow buttons: play next or add to the end."></span>
     <span class="shot-title">Search</span>
   </a>
   <figcaption>Two arrow buttons: play next or add to the end.</figcaption>
 </figure>
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-proposals.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-proposals.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-proposals.jpg" alt="Approve a guest&#x27;s song as next or at the end."></span>
     <span class="shot-title">Proposals</span>
   </a>
   <figcaption>Approve a guest&#x27;s song as next or at the end.</figcaption>
 </figure>
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-youtube.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-youtube.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-youtube.jpg" alt="The real YouTube, an address bar, and the grey + button with its hint."></span>
     <span class="shot-title">YouTube tab</span>
   </a>
   <figcaption>The real YouTube, an address bar, and the grey + button with its hint.</figcaption>
 </figure>
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-panel.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-panel.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-panel.jpg" alt="Shuffle and set it as the current playlist."></span>
     <span class="shot-title">The + panel: a playlist or Mix</span>
   </a>
   <figcaption>Shuffle and set it as the current playlist.</figcaption>
 </figure>
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-panel-video.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-panel-video.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-panel-video.jpg" alt="Play it next or add it to the end of the queue."></span>
     <span class="shot-title">The + panel: a video</span>
   </a>
   <figcaption>Play it next or add it to the end of the queue.</figcaption>
 </figure>
 <figure class="portrait">
   <a class="shot" href="../assets/img/screens/app-light.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-light.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-light.jpg" alt="Light, dark or automatic."></span>
     <span class="shot-title">Light theme</span>
   </a>
   <figcaption>Light, dark or automatic.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/app-landscape.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-landscape.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/app-landscape.jpg" alt="The player on the left, the tabs on the right."></span>
     <span class="shot-title">Landscape</span>
   </a>
   <figcaption>The player on the left, the tabs on the right.</figcaption>
@@ -158,49 +178,49 @@
 <details class="more-shots"><summary>More browser screenshots</summary><div class="gallery">
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-queue-dark.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-queue-dark.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-queue-dark.jpg" alt="Control playback and the queue side by side with a keyboard and mouse."></span>
     <span class="shot-title">Host page on a computer – dark</span>
   </a>
-  <figcaption>Two columns, the keyboard and mouse work as you expect.</figcaption>
+  <figcaption>Control playback and the queue side by side with a keyboard and mouse.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-queue-light.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-queue-light.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-queue-light.jpg" alt="Same page in the light theme."></span>
     <span class="shot-title">Host page – light</span>
   </a>
   <figcaption>Same page in the light theme.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-search.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-search.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-search.jpg" alt="Next / end of the queue as icon buttons."></span>
     <span class="shot-title">Search on the host page</span>
   </a>
   <figcaption>Next / end of the queue as icon buttons.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-proposals.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-proposals.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-proposals.jpg" alt="Approve as next or at the end, or reject."></span>
     <span class="shot-title">Proposals on the host page</span>
   </a>
   <figcaption>Approve as next or at the end, or reject.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-guests.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-guests.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-guests.jpg" alt="Who is online; promote, demote or remove."></span>
     <span class="shot-title">Guests</span>
   </a>
   <figcaption>Who is online; promote, demote or remove.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-guest-search.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-guest-search.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-guest-search.jpg" alt="The host decides."></span>
     <span class="shot-title">A guest proposes a song</span>
   </a>
   <figcaption>The host decides.</figcaption>
 </figure>
 <figure class="wide">
   <a class="shot" href="../assets/img/screens/web-mobile.jpg">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-mobile.jpg" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../assets/img/screens/web-mobile.jpg" alt="The same page, in a phone layout."></span>
     <span class="shot-title">On phones</span>
   </a>
   <figcaption>The same page, in a phone layout.</figcaption>
@@ -212,21 +232,21 @@
     <div>
       <h2>Get Party Queue</h2>
       <p class="sub">Download the APK on the Android phone or tablet that will play the music.</p>
-      <a class="btn primary" href="https://github.com/party-queue/party-queue/releases/latest/download/party-queue.apk">Download APK <span aria-hidden="true">↓</span></a>
+      <a class="btn primary" href="https://github.com/party-queue/party-queue/releases/latest/download/party-queue.apk"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#download"/></svg>Download APK</a>
       <p class="meta" data-latest="Version {v} · {date} · {mb} MB" data-latest-no-size="Version {v} · {date}">APK · about 225 MB</p>
-      <ul class="link-list" role="list"><li><a href="https://github.com/party-queue/party-queue/releases">Release notes</a></li><li><a href="https://github.com/party-queue/party-queue/releases/latest/download/party-queue.apk.sha256">SHA-256 checksum</a></li><li><a href="#update">Update instructions</a></li></ul>
+      <ul class="link-list" role="list"><li><a href="#install">Installation guide</a></li><li><a href="#update">Updates</a></li><li><a href="#help">Troubleshooting</a></li><li><a href="https://github.com/party-queue/party-queue/releases">Release notes</a></li><li><a href="https://github.com/party-queue/party-queue/releases/latest/download/party-queue.apk.sha256">SHA-256 checksum</a></li></ul>
     </div>
     <figure class="download-qr">
       <img src="../assets/img/qr-download.svg" alt="" width="164" height="164" loading="lazy">
-      <figcaption>On a computer? Scan with the host phone.</figcaption>
+      <figcaption>Scan with the host phone to download the APK.</figcaption>
     </figure>
   </div>
 
   <div id="install" class="reading install">
     <h3>Install the APK</h3>
     <p class="sub">Party Queue is distributed directly on GitHub.</p>
-    <ol class="steps guide-steps" role="list"><li><h4>Download the APK on the phone</h4><p>Use the QR code above or <a href="https://github.com/party-queue/party-queue/releases/latest/download/party-queue.apk">download the APK</a> in the phone’s browser. If the browser asks for confirmation, choose <i>Download anyway</i> or <i>Keep</i>.</p></li>
-<li><h4>Allow the installation</h4><p>Open the downloaded <code>party-queue.apk</code>. If Android asks, allow your browser (or file manager) to <i>Install unknown apps</i>: <i>Settings → Apps → Special access → Install unknown apps</i>. Google Play Protect may say the app was not scanned or comes from an unknown developer – choose <i>More details → Install anyway</i>.</p></li>
+    <ol class="steps guide-steps" role="list"><li><h4>Download the APK on the phone</h4><p>Use the QR code above or <a href="https://github.com/party-queue/party-queue/releases/latest/download/party-queue.apk">download the APK</a> in the phone’s browser. Check that the download comes from the official GitHub release.</p></li>
+<li><h4>Allow the installation</h4><p>Open the downloaded <code>party-queue.apk</code>. If asked, go to <i>Settings → Apps → Special access → Install unknown apps</i> and allow installation from your browser or file manager. Only continue if you trust the source. You can revoke this permission afterwards.</p></li>
 <li><h4>Allow background playback</h4><p>Allow notifications on Android 13 and newer, then tap <i>Pozwól</i> (Allow) when the app asks to run in the background.</p></li>
 <li><h4>Connect and start the party</h4><p>Join the phone to Wi-Fi (or switch on its hotspot). Open the <i>YouTube</i> tab, pick a playlist, then show the QR code from the <i>Zaproś</i> tab. Guests must be on the same network.</p></li></ol>
     <details class="verify">
@@ -249,24 +269,36 @@ adb install -r party-queue.apk</code></pre>
 </div></section>
 
 <section class="section" id="faq"><div class="wrap reading">
-  <h2>Before you download</h2>
+  <h2>Frequently asked questions</h2>
   <div class="disclosures"><details><summary>Does it cost anything?</summary><p>No. There are no ads, paid features or subscriptions, and it will stay that way.</p></details><details><summary>Can I use an iPhone as the host?</summary><p>No – the host must be an Android phone (Android 10+, 64-bit). Guests can use any phone, tablet or computer with a browser.</p></details><details><summary>Can I trust an APK from outside the store?</summary><p>The <a href="https://github.com/party-queue/party-queue">source code is open</a> (AGPL-3.0) and every release has a SHA-256 checksum you can compare. The app has no accounts, tracking or analytics. Android will still show a warning, because the file does not come from Google Play.</p></details><details><summary>Do I need a Google account or an API key?</summary><p>No. The app reads the same public pages a browser does.</p></details><details><summary>Can I use my private playlists?</summary><p>Public and unlisted playlists work without signing in. For a private one, sign in on the <i>YouTube</i> tab (experimental) – or set the playlist to <i>Unlisted</i> on YouTube, which is the easiest way.</p></details><details><summary>Are there ads?</summary><p>No, uBlock Origin is built in. If one ever slips through, please report it on GitHub.</p></details><details><summary>Is it legal?</summary><p>It is not affiliated with YouTube, Google or Mozilla. Using it may conflict with YouTube's Terms of Service; use it at your own risk and for private events.</p></details></div>
 </div></section>
 
 <section class="section" id="features"><div class="wrap reading">
   <h2>Explore the features</h2>
-  <div class="disclosures"><details><summary>▶ Plays YouTube – without ads</summary><ul><li><b>Ad-free playback</b> in an embedded Firefox engine (GeckoView) with uBlock Origin built in. No Google account, no API key.</li><li><b>Keeps playing with the screen off</b> (foreground service and notification). CPU and Wi-Fi locks are held only while they are needed.</li><li><b>Instant song changes:</b> the next song is already loaded in a hidden second player. YouTube makes people who block ads wait 5–13 s for a video to start; this hides that wait.</li><li><b>Smooth hand-over:</b> when you skip, go back or play a song now, the old song fades out (2 s) while the new one fades in. A song that ends on its own switches instantly.</li><li><b>Good sound:</b> the best audio stream YouTube offers (Opus, about 160 kb/s). The picture is tiny (144p) and hidden by default to save power; one button cycles hidden → small → full screen.</li><li><b>A pause stays a pause.</b> After 10 minutes the players are released to save the battery; <i>play</i> continues at the same position.</li><li><b>Volume slider</b> for the phone's media volume (it follows the volume keys); tap the speaker to mute.</li><li><b>Tells you what is wrong:</b> if a song has not started after 20 s the app says why – no internet, a network without access, Data Saver, Android's sleep mode, battery saver, or just a slow start. Songs that cannot be played are skipped after 45 s.</li><li>Cookie banners are rejected automatically; the queue survives restarts (it comes back paused).</li></ul></details><details><summary>☰ A queue you control</summary><ul><li><b>Playlists:</b> open any public or unlisted YouTube playlist and press <i>Ustaw jako aktualną playlistę</i> (Set as current playlist). Songs keep YouTube's order (shuffle is a switch); the first ~100 songs are loaded. YouTube Mixes can be imported from a video page. Private playlists work after signing in (experimental – setting the list to <i>Unlisted</i> is the easy way).</li><li><b>Search in the app:</b> <i>Szukaj piosenki do dodania</i> opens a full-screen search (title, artist or a pasted link). Every result has two icon buttons – an arrow to the top of a list (<b>play next</b>) and an arrow to the bottom (<b>end of the queue</b>). The search stays open so you can add several songs in a row.</li><li><b>YouTube tab:</b> the real mobile YouTube with an <b>address bar</b> (type a search or paste a video or playlist link). The page fills the screen – the app's bars scroll away with it. The round <b>+</b> button is grey while the page has nothing to add; on a playlist or video it slides up a panel (playlist: shuffle and <i>set as current</i>; video: <i>next</i> / <i>end of the queue</i>) that goes away again.</li><li><b>Gestures on the queue:</b> tap a song to move it to the top, swipe right to play it now, swipe left to remove it, hold and drag to reorder (the list scrolls at the edges). A gentle hint wiggles the first row now and then. <i>Wyczyść</i> clears the queue (after asking); <i>Powtarzaj</i> (repeat) refills it from the playlist.</li><li><b>Proposals</b> from guests wait in the <i>Propozycje</i> tab. Approve each as <b>next</b> or <b>at the end</b>, or reject it.</li><li>Thumbnails everywhere; long titles scroll slowly so you can read them (they stand still if you turned animations off in Android).</li></ul></details><details><summary>👥 Guests join with a link, not an app</summary><ul><li>The phone serves a <b>web page on the local network</b> (<code>http://192.168.x.x:8080/</code>). The <i>Zaproś</i> tab shows its <b>QR code</b>, the address, <i>Udostępnij link</i> (share) and <i>Kopiuj</i> (copy), and lets you choose the network if the phone has several.</li><li>A guest types a <b>name</b> and is in – no code, no account, nothing to install. Works on phones, tablets and computers.</li><li>Guests see the <b>live queue</b> and what is playing, <b>search YouTube</b>, <b>propose songs</b> (up to 5 waiting, no duplicates), follow their proposals and can <b>ask for host rights</b>.</li><li>You can close the door (<i>Przyjmuj nowych gości</i>), see who is online, remove anyone, and <b>make any guest a co-host</b> with one tap – no request needed. Their page reloads into host mode; take it back whenever you like.</li><li>If your router isolates Wi-Fi clients, use the phone's hotspot.</li></ul></details><details><summary>⌨ Run it from a laptop or another phone</summary><ul><li>A <b>co-host has the same powers as the host</b>: play/pause, seek (click the progress bar), previous/next, repeat, volume; move, play now, remove and clear queue items; approve proposals and other co-hosts; load a playlist from a link; search and add songs as next or at the end.</li><li>The page is <b>responsive</b>: a phone layout and a two-column desktop layout, light/dark/auto theme, a banner when the connection drops and automatic reconnecting.</li><li><b>Keyboard:</b> <kbd>Space</kbd> play/pause · <kbd>N</kbd> / <kbd>P</kbd> next / previous · <kbd>R</kbd> repeat · <kbd>+</kbd> <kbd>−</kbd> volume · <kbd>M</kbd> mute · <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>J</kbd> <kbd>K</kbd> select a song · <kbd>Enter</kbd> play it · <kbd>T</kbd> move to top · <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> move · <kbd>Delete</kbd> remove · <kbd>/</kbd> search · <kbd>1</kbd>–<kbd>5</kbd> tabs · <kbd>D</kbd> theme · <kbd>?</kbd> help.</li><li><b>Mouse:</b> drag and drop to reorder, double-click to play, icon buttons with tooltips that show their shortcut.</li></ul></details><details><summary>🎨 Looks like a party, sips power</summary><ul><li>Light, dark or automatic theme; gradients, an animated equalizer and a slowly flowing now-playing card; portrait and landscape layouts; an adaptive launcher icon (with a themed variant).</li><li>The title bar hides after a few seconds; pull down or tap its handle to bring it back. In the YouTube tab the bars scroll away so the page gets the whole screen.</li><li><b>Battery:</b> the screen is not kept on unless you switch <i>Nie wygaszaj ekranu</i> on; locks are held only while needed; the network updates to guests are calm; animations run only while music plays.</li></ul></details><details><summary>🔒 Private by design</summary><ul><li><b>No account, no tracking, no analytics, no ads.</b> The queue lives on the phone. The only traffic is YouTube's own and the local web page.</li><li>The page is plain HTTP on your local network (no TLS): use a network you trust. Guests get random tokens; the host approves every proposal.</li><li><b>Open source</b> (AGPL-3.0). Components used: GeckoView, uBlock Origin, Ktor, Jetpack Compose and others, listed in the repository.</li></ul></details></div>
+  <div class="disclosures"><details><summary>Plays YouTube – without ads</summary><ul><li><b>Ad-free playback</b> in an embedded Firefox engine (GeckoView) with uBlock Origin built in. No Google account, no API key.</li><li><b>Keeps playing with the screen off</b> (foreground service and notification). CPU and Wi-Fi locks are held only while they are needed.</li><li><b>Instant song changes:</b> the next song is already loaded in a hidden second player. YouTube makes people who block ads wait 5–13 s for a video to start; this hides that wait.</li><li><b>Smooth hand-over:</b> when you skip, go back or play a song now, the old song fades out (2 s) while the new one fades in. A song that ends on its own switches instantly.</li><li><b>Good sound:</b> the best audio stream YouTube offers (Opus, about 160 kb/s). The picture is tiny (144p) and hidden by default to save power; one button cycles hidden → small → full screen.</li><li><b>A pause stays a pause.</b> After 10 minutes the players are released to save the battery; <i>play</i> continues at the same position.</li><li><b>Volume slider</b> for the phone's media volume (it follows the volume keys); tap the speaker to mute.</li><li><b>Tells you what is wrong:</b> if a song has not started after 20 s the app says why – no internet, a network without access, Data Saver, Android's sleep mode, battery saver, or just a slow start. Songs that cannot be played are skipped after 45 s.</li><li>Cookie banners are rejected automatically; the queue survives restarts (it comes back paused).</li></ul></details><details><summary>A queue you control</summary><ul><li><b>Playlists:</b> open any public or unlisted YouTube playlist and press <i>Ustaw jako aktualną playlistę</i> (Set as current playlist). Songs keep YouTube's order (shuffle is a switch); the first ~100 songs are loaded. YouTube Mixes can be imported from a video page. Private playlists work after signing in (experimental – setting the list to <i>Unlisted</i> is the easy way).</li><li><b>Search in the app:</b> <i>Szukaj piosenki do dodania</i> opens a full-screen search (title, artist or a pasted link). Every result has two icon buttons – an arrow to the top of a list (<b>play next</b>) and an arrow to the bottom (<b>end of the queue</b>). The search stays open so you can add several songs in a row.</li><li><b>YouTube tab:</b> the real mobile YouTube with an <b>address bar</b> (type a search or paste a video or playlist link). The page fills the screen – the app's bars scroll away with it. The round <b>+</b> button is grey while the page has nothing to add; on a playlist or video it slides up a panel (playlist: shuffle and <i>set as current</i>; video: <i>next</i> / <i>end of the queue</i>) that goes away again.</li><li><b>Gestures on the queue:</b> tap a song to move it to the top, swipe right to play it now, swipe left to remove it, hold and drag to reorder (the list scrolls at the edges). A gentle hint wiggles the first row now and then. <i>Wyczyść</i> clears the queue (after asking); <i>Powtarzaj</i> (repeat) refills it from the playlist.</li><li><b>Proposals</b> from guests wait in the <i>Propozycje</i> tab. Approve each as <b>next</b> or <b>at the end</b>, or reject it.</li><li>Thumbnails everywhere; long titles scroll slowly so you can read them (they stand still if you turned animations off in Android).</li></ul></details><details><summary>Guests join with a link, not an app</summary><ul><li>The phone serves a <b>web page on the local network</b> (<code>http://192.168.x.x:8080/</code>). The <i>Zaproś</i> tab shows its <b>QR code</b>, the address, <i>Udostępnij link</i> (share) and <i>Kopiuj</i> (copy), and lets you choose the network if the phone has several.</li><li>A guest types a <b>name</b> and is in – no code, no account, nothing to install. Works on phones, tablets and computers.</li><li>Guests see the <b>live queue</b> and what is playing, <b>search YouTube</b>, <b>propose songs</b> (up to 5 waiting, no duplicates), follow their proposals and can <b>ask for host rights</b>.</li><li>You can close the door (<i>Przyjmuj nowych gości</i>), see who is online, remove anyone, and <b>make any guest a co-host</b> with one tap – no request needed. Their page reloads into host mode; take it back whenever you like.</li><li>If your router isolates Wi-Fi clients, use the phone's hotspot.</li></ul></details><details><summary>Run it from a laptop or another phone</summary><ul><li>A <b>co-host has the same powers as the host</b>: play/pause, seek (click the progress bar), previous/next, repeat, volume; move, play now, remove and clear queue items; approve proposals and other co-hosts; load a playlist from a link; search and add songs as next or at the end.</li><li>The page is <b>responsive</b>: a phone layout and a two-column desktop layout, light/dark/auto theme, a banner when the connection drops and automatic reconnecting.</li><li><b>Keyboard:</b> <kbd>Space</kbd> play/pause · <kbd>N</kbd> / <kbd>P</kbd> next / previous · <kbd>R</kbd> repeat · <kbd>+</kbd> <kbd>−</kbd> volume · <kbd>M</kbd> mute · <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>J</kbd> <kbd>K</kbd> select a song · <kbd>Enter</kbd> play it · <kbd>T</kbd> move to top · <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> move · <kbd>Delete</kbd> remove · <kbd>/</kbd> search · <kbd>1</kbd>–<kbd>5</kbd> tabs · <kbd>D</kbd> theme · <kbd>?</kbd> help.</li><li><b>Mouse:</b> drag and drop to reorder, double-click to play, icon buttons with tooltips that show their shortcut.</li></ul></details><details><summary>Themes and battery use</summary><ul><li>Light, dark or automatic theme; gradients, an animated equalizer and a slowly flowing now-playing card; portrait and landscape layouts; an adaptive launcher icon (with a themed variant).</li><li>The title bar hides after a few seconds; pull down or tap its handle to bring it back. In the YouTube tab the bars scroll away so the page gets the whole screen.</li><li><b>Battery:</b> the screen is not kept on unless you switch <i>Nie wygaszaj ekranu</i> on; locks are held only while needed; the network updates to guests are calm; animations run only while music plays.</li></ul></details><details><summary>Private by design</summary><ul><li><b>No account, no tracking, no analytics, no ads.</b> The queue lives on the phone. The only traffic is YouTube's own and the local web page.</li><li>The page is plain HTTP on your local network (no TLS): use a network you trust. Guests get random tokens; the host approves every proposal.</li><li><b>Open source</b> (AGPL-3.0). Components used: GeckoView, uBlock Origin, Ktor, Jetpack Compose and others, listed in the repository.</li></ul></details></div>
 </div></section>
 
 <section class="section" id="update"><div class="wrap reading">
   <h2>Update</h2>
-  <p class="sub">There is no store, so updates are manual – and just as simple.</p>
+  <p class="sub">Install the latest APK over your current version to keep your queue and settings.</p>
   <ol class="steps guide-steps" role="list"><li><h3>Check which version you have</h3><p><i>Settings → Apps → Party Queue</i> shows the version at the bottom. Find the latest version in the <a href="#download">download section</a> or on the <a href="https://github.com/party-queue/party-queue/releases">releases page</a>.</p></li>
 <li><h3>Download the new APK and open it</h3><p>Use the same QR code or link. Android installs it <b>over the old version</b>; your queue, guests and settings stay.</p></li>
 <li><h3>Get told about new versions</h3><p>On GitHub press <i>Watch → Custom → Releases</i> on the <a href="https://github.com/party-queue/party-queue">repository</a>, or subscribe to the <a href="https://github.com/party-queue/party-queue/releases.atom">releases feed</a> in any feed reader.</p></li></ol>
 
   <h2 class="help-h" id="help">If something goes wrong</h2>
   <div class="disclosures"><details><summary>Guests cannot open the page.</summary><p>Check that they are on the same Wi-Fi as the host phone, and use the address shown in the <i>Zaproś</i> tab – the phone's address can change after it reconnects. Some routers and guest networks isolate devices from each other; switch on the host phone's hotspot and join it instead.</p></details><details><summary>The music stops when the screen turns off.</summary><p>Allow notifications and press <i>Pozwól</i> on the banner (battery optimisation off for the app). On some phones also set the app to <i>Unrestricted</i> battery use in the system settings.</p></details><details><summary>A song does not start.</summary><p>Wait 20 seconds: the app then shows why under the player (no internet, Data Saver, sleep mode…). YouTube itself sometimes delays the start of a video; songs that cannot be played are skipped after 45 seconds.</p></details></div>
+</div></section>
+
+<section class="section why" id="why"><div class="wrap why-grid">
+  <div>
+    <h2>Why I built Party Queue</h2>
+    <ul class="pains" role="list"><li>Pass the phone around and someone skips a song halfway through.</li><li>An ad cuts in at the best moment of the evening.</li><li>Everyone has a song in mind, but nobody wants to install an app or create an account for one night.</li></ul>
+  </div>
+  <div class="story">
+    <p>For my 35th birthday I wanted anyone to be able to walk up, add a song and see when it would play.</p><p>I wanted guests to join without installing an app or creating an account, and the music to play without ads. So I built Party Queue in six days, from 7 to 12 October 2026.</p>
+    <p class="story-by">Michał Mleczko, author of Party Queue</p>
+    <a href="https://mleczakm.github.io/blog/party-queue-jukebox-na-35-urodziny/">Read how it was made (in Polish)</a>
+  </div>
 </div></section>
 
 <section class="section" id="support"><div class="wrap"><div class="support">
@@ -284,6 +316,7 @@ adb install -r party-queue.apk</code></pre>
 
 <dialog id="shot-viewer" aria-label="Party Queue in action">
   <div class="viewer-toolbar">
+    <span class="position"></span>
     <button class="btn secondary" type="button" data-previous>Previous</button>
     <button class="btn secondary" type="button" data-next>Next</button>
     <form method="dialog"><button class="btn secondary" autofocus>Close</button></form>

@@ -6,10 +6,33 @@
     try { localStorage.setItem(key, value); } catch {}
   }
 
+  const menu = document.querySelector('.menu');
+  if (menu) {
+    const header = menu.closest('header');
+    menu.hidden = false;
+    function setMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('expanded', open);
+    }
+    menu.addEventListener('click', () => setMenu(!header.classList.contains('expanded')));
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target)) setMenu(false);
+    });
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('expanded')) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    header.addEventListener('focusout', (event) => {
+      if (!header.contains(event.relatedTarget)) setMenu(false);
+    });
+  }
+
   const theme = document.querySelector('#theme');
   if (theme) {
     theme.value = root.dataset.theme || 'auto';
-    theme.hidden = false;
+    theme.parentElement.hidden = false;
     theme.addEventListener('change', () => {
       if (theme.value === 'auto') delete root.dataset.theme;
       else root.dataset.theme = theme.value;
@@ -53,6 +76,8 @@
       index = (position + shots.length) % shots.length;
       const shot = shots[index];
       image.src = shot.href;
+      image.alt = shot.querySelector('img').alt;
+      viewer.querySelector('.position').textContent = `${index + 1} / ${shots.length}`;
       title.textContent = shot.querySelector('.shot-title').textContent;
       description.textContent = shot.closest('figure').querySelector('figcaption').textContent;
     }

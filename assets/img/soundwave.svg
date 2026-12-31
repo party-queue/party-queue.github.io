@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" fill="none">
+  <defs>
+    <linearGradient id="wave">
+      <stop offset=".105" stop-color="#f252ce" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#fb55c9"/>
+      <stop offset=".54" stop-color="#b256ff"/>
+      <stop offset=".83" stop-color="#9862ff"/>
+      <stop offset="1" stop-color="#568aff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="spark" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15"/>
+  </defs>
+  <path stroke="url(#wave)" stroke-width="4" stroke-linecap="round" d="
+    M4 270v4m10-8v12m10-18v24m10-18v12m10-22v32m10-44v56m10-44v32m10-26v20m10-34v48m10-66v84m10-103v122m10-98v74m10-55v36m10-30v24m10-44v64m10-77v90m10-103v116m10-140v164m10-145v126m10-100v74m10-59v44m10-59v74m10-60v46m10-40v34m10-24v14
+    M554 253v38m10-50v62m10-50v38m10-60v82m10-100v118m10-130v142m10-118v94m10-78v62m10-50v38m10-32v26m10-35v44m10-61v78m10-96v114m10-136v158m10-134v110m10-89v68m10-53v38m10-30v22m10-29v36m10-44v52m10-41v30m10-23v16m10-12v8m10-6v4"/>
+  <g fill="#ff86dc">
+    <use href="#spark" transform="translate(152 109) scale(1.3)"/>
+    <use href="#spark" transform="translate(583 444) scale(.8)"/>
+    <circle cx="122" cy="151" r="3"/><circle cx="532" cy="68" r="3"/>
+  </g>
+  <g fill="#b797ff">
+    <use href="#spark" transform="translate(616 98) scale(1.35)"/>
+    <use href="#spark" transform="translate(141 427) scale(.8)"/>
+    <use href="#spark" transform="translate(642 78) scale(.55)"/>
+    <circle cx="140" cy="367" r="3"/><circle cx="652" cy="405" r="4"/>
+  </g>
+</svg>

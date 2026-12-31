@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://party-queue.github.io/en/</loc><xhtml:link rel="alternate" hreflang="en" href="https://party-queue.github.io/en/"/><xhtml:link rel="alternate" hreflang="pl" href="https://party-queue.github.io/pl/"/></url>
-  <url><loc>https://party-queue.github.io/pl/</loc><xhtml:link rel="alternate" hreflang="en" href="https://party-queue.github.io/en/"/><xhtml:link rel="alternate" hreflang="pl" href="https://party-queue.github.io/pl/"/></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://party-queue.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://party-queue.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://party-queue.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://party-queue.github.io/"/>
+    <image:image><image:loc>https://party-queue.github.io/assets/img/party-queue-home.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://party-queue.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://party-queue.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://party-queue.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://party-queue.github.io/"/>
+    <image:image><image:loc>https://party-queue.github.io/assets/img/party-queue-en.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://party-queue.github.io/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://party-queue.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://party-queue.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://party-queue.github.io/"/>
+    <image:image><image:loc>https://party-queue.github.io/assets/img/party-queue-pl.jpg</image:loc></image:image>
+  </url>
 </urlset>

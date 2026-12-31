@@ -21,3 +21,23 @@ when its file exists; the captions are in `tools/build.py`. The same pictures ar
 QR codes are made with `scripts/make-qr.sh` from the app's repository.
 
 GitHub Pages serves the `main` branch from the root. No framework, no build step on the server.
+
+## Link previews
+
+The root language picker, English page and Polish page each have a static 1200 × 630 JPEG
+in `assets/img/party-queue-{home,en,pl}.jpg`. The HTML includes the Open Graph and Twitter
+card metadata before any redirect runs. Keep the trailing slash on the language URLs.
+
+After changing the hero artwork or headlines, rebuild the HTML and refresh the cards.
+The optional renderer uses Python Playwright and either system Chromium or Playwright's Chromium.
+
+```bash
+python3 -m pip install playwright
+python3 -m playwright install chromium  # skip if chromium is on PATH
+python3 tools/build.py
+python3 tools/previews.py
+```
+
+Commit the generated pages, sitemap and JPEGs with the source changes. Regular HTML builds
+use only the Python standard library. The site serves Plus Jakarta Sans locally (Latin and
+Latin Extended from Fontsource, SIL Open Font License in `assets/fonts/LICENSE`).

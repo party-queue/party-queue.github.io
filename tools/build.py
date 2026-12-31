@@ -3,6 +3,7 @@
 import hashlib
 import html
 import os
+import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "https://github.com/party-queue/party-queue"
@@ -27,42 +28,45 @@ T = {}
 
 T["en"] = dict(
     lang="en", other="pl", other_name="Polski", locale="en_GB",
-    title="Party Queue – a party jukebox for Android: YouTube without ads, guests add the songs",
-    desc="Party Queue turns an Android phone into a party jukebox: ad-free YouTube, a queue everyone can add songs to from their own phone or laptop through a web page, no accounts. Free and open source.",
-    nav=[("how", "How it works"), ("screens", "Screenshots"), ("faq", "FAQ"), ("download", "Download")],
+    title="Party Queue – Free YouTube party jukebox for Android",
+    desc="Turn your Android phone into a free party jukebox. Guests scan a QR code to request YouTube songs in their browser. You approve the queue and play music ad-free.",
+    image_alt="Party Queue for Android. One phone. One queue. Everyone’s songs. The app beside a vinyl record.",
+    nav=[("how", "How it works"), ("screens", "Screenshots"), ("faq", "FAQ"), ("features", "Features")],
+    download="Download",
     nav_label="Page sections", skip="Skip to content",
     theme_label="Color theme", theme=("Auto", "Light", "Dark"),
-    eyebrow="For anyone hosting a party at home",
+    eyebrow="Party jukebox for Android",
     h1="One phone.<br>One queue.<br><span>Everyone’s songs.</span>",
-    lead="The music no longer belongs to whoever is holding the phone. Guests suggest songs from their browser, you choose what plays next, and YouTube plays without ads.",
-    hero_dl="Get the Android app", hero_how="See how it works",
-    req="Android 10+ (arm64) for the host · Guests just need a browser",
+    lead="Guests scan a QR code to request YouTube songs from their phones. You pick what plays next, without ads.",
+    hero_dl="Get the Android app", hero_how="How it works",
+    req="Android 10+ (arm64)", free="Free and open source",
     dl_h="Get Party Queue",
     dl_sub="Download the APK on the Android phone or tablet that will play the music.",
-    dl_btn="Download APK", qr_main="On a computer? Scan with the host phone.",
+    dl_btn="Download APK", qr_main="Scan with the host phone to download the APK.",
     latest="Version {v} · {date} · {mb} MB", latest_no_size="Version {v} · {date}",
     latest_fallback="APK · about 225 MB",
-    dl_links=[("Release notes", REPO + "/releases"), ("SHA-256 checksum", SHA), ("Update instructions", "#update")],
-    why_h="Whoever holds the phone runs the music",
-    pains=["Someone skips a song halfway through, because the phone was within reach.",
+    dl_links=[("Installation guide", "#install"), ("Updates", "#update"), ("Troubleshooting", "#help"),
+              ("Release notes", REPO + "/releases"), ("SHA-256 checksum", SHA)],
+    why_h="Why I built Party Queue",
+    pains=["Pass the phone around and someone skips a song halfway through.",
            "An ad cuts in at the best moment of the evening.",
            "Everyone has a song in mind, but nobody wants to install an app or create an account for one night."],
     story=["For my 35th birthday I wanted anyone to be able to walk up, add a song and see when it would play.",
-           "I couldn’t find an app that did this without accounts, installs for the guests and ads. So I built Party Queue in six days, from 7 to 12 October 2026."],
+           "I wanted guests to join without installing an app or creating an account, and the music to play without ads. So I built Party Queue in six days, from 7 to 12 October 2026."],
     story_by="Michał Mleczko, author of Party Queue",
     story_link=("Read how it was made (in Polish)", STORY),
-    reasons_h="Why not just a playlist?",
-    reasons=[("The next song is already waiting", "YouTube makes people who block ads wait 5–13 seconds for a video to start. Party Queue loads the next song in a second, hidden player, so you don’t hear the gap."),
-             ("Guests install nothing", "The host phone serves a web page on your local network. A guest scans the QR code, types a name and searches for a song."),
-             ("You have the last word", "Every suggestion waits for your approval. If you want to dance, make a friend a co-host with the same powers.")],
+    reasons_h="Why Party Queue?",
+    reasons=[("Guests install nothing", "Scan the QR code, enter a name and request songs in any browser."),
+             ("You control the queue", "Approve each song, change the order or let a friend co-host."),
+             ("Ad-free YouTube", "The next track loads while the current one plays, even with the screen off.")],
     how_h="How it works",
-    how_sub="The host plays the music. Everyone helps fill the queue.",
+    how_sub="The host plays the music. Guests only need a browser and the same Wi-Fi network.",
     how=[("Set up the host phone", "Install Party Queue, connect the phone to your speakers, and join Wi-Fi or turn on its hotspot."),
          ("Start the queue", "Open a YouTube playlist or search for songs in the app. Add tracks and choose what plays next."),
          ("Invite your guests", "Show the QR code in <i>Zaproś</i> (Invite). Guests on the same network scan it, enter a name, and suggest songs from their browser.")],
     feat_h="Explore the features",
     groups=[
-        ("▶ Plays YouTube – without ads", [
+        ("Plays YouTube – without ads", [
             "<b>Ad-free playback</b> in an embedded Firefox engine (GeckoView) with uBlock Origin built in. No Google account, no API key.",
             "<b>Keeps playing with the screen off</b> (foreground service and notification). CPU and Wi-Fi locks are held only while they are needed.",
             "<b>Instant song changes:</b> the next song is already loaded in a hidden second player. YouTube makes people who block ads wait 5–13 s for a video to start; this hides that wait.",
@@ -73,7 +77,7 @@ T["en"] = dict(
             "<b>Tells you what is wrong:</b> if a song has not started after 20 s the app says why – no internet, a network without access, Data Saver, Android's sleep mode, battery saver, or just a slow start. Songs that cannot be played are skipped after 45 s.",
             "Cookie banners are rejected automatically; the queue survives restarts (it comes back paused).",
         ]),
-        ("☰ A queue you control", [
+        ("A queue you control", [
             "<b>Playlists:</b> open any public or unlisted YouTube playlist and press <i>Ustaw jako aktualną playlistę</i> (Set as current playlist). Songs keep YouTube's order (shuffle is a switch); the first ~100 songs are loaded. YouTube Mixes can be imported from a video page. Private playlists work after signing in (experimental – setting the list to <i>Unlisted</i> is the easy way).",
             "<b>Search in the app:</b> <i>Szukaj piosenki do dodania</i> opens a full-screen search (title, artist or a pasted link). Every result has two icon buttons – an arrow to the top of a list (<b>play next</b>) and an arrow to the bottom (<b>end of the queue</b>). The search stays open so you can add several songs in a row.",
             "<b>YouTube tab:</b> the real mobile YouTube with an <b>address bar</b> (type a search or paste a video or playlist link). The page fills the screen – the app's bars scroll away with it. The round <b>+</b> button is grey while the page has nothing to add; on a playlist or video it slides up a panel (playlist: shuffle and <i>set as current</i>; video: <i>next</i> / <i>end of the queue</i>) that goes away again.",
@@ -81,31 +85,31 @@ T["en"] = dict(
             "<b>Proposals</b> from guests wait in the <i>Propozycje</i> tab. Approve each as <b>next</b> or <b>at the end</b>, or reject it.",
             "Thumbnails everywhere; long titles scroll slowly so you can read them (they stand still if you turned animations off in Android).",
         ]),
-        ("👥 Guests join with a link, not an app", [
+        ("Guests join with a link, not an app", [
             "The phone serves a <b>web page on the local network</b> (<code>http://192.168.x.x:8080/</code>). The <i>Zaproś</i> tab shows its <b>QR code</b>, the address, <i>Udostępnij link</i> (share) and <i>Kopiuj</i> (copy), and lets you choose the network if the phone has several.",
             "A guest types a <b>name</b> and is in – no code, no account, nothing to install. Works on phones, tablets and computers.",
             "Guests see the <b>live queue</b> and what is playing, <b>search YouTube</b>, <b>propose songs</b> (up to 5 waiting, no duplicates), follow their proposals and can <b>ask for host rights</b>.",
             "You can close the door (<i>Przyjmuj nowych gości</i>), see who is online, remove anyone, and <b>make any guest a co-host</b> with one tap – no request needed. Their page reloads into host mode; take it back whenever you like.",
             "If your router isolates Wi-Fi clients, use the phone's hotspot.",
         ]),
-        ("⌨ Run it from a laptop or another phone", [
+        ("Run it from a laptop or another phone", [
             "A <b>co-host has the same powers as the host</b>: play/pause, seek (click the progress bar), previous/next, repeat, volume; move, play now, remove and clear queue items; approve proposals and other co-hosts; load a playlist from a link; search and add songs as next or at the end.",
             "The page is <b>responsive</b>: a phone layout and a two-column desktop layout, light/dark/auto theme, a banner when the connection drops and automatic reconnecting.",
             "<b>Keyboard:</b> <kbd>Space</kbd> play/pause · <kbd>N</kbd> / <kbd>P</kbd> next / previous · <kbd>R</kbd> repeat · <kbd>+</kbd> <kbd>−</kbd> volume · <kbd>M</kbd> mute · <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>J</kbd> <kbd>K</kbd> select a song · <kbd>Enter</kbd> play it · <kbd>T</kbd> move to top · <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> move · <kbd>Delete</kbd> remove · <kbd>/</kbd> search · <kbd>1</kbd>–<kbd>5</kbd> tabs · <kbd>D</kbd> theme · <kbd>?</kbd> help.",
             "<b>Mouse:</b> drag and drop to reorder, double-click to play, icon buttons with tooltips that show their shortcut.",
         ]),
-        ("🎨 Looks like a party, sips power", [
+        ("Themes and battery use", [
             "Light, dark or automatic theme; gradients, an animated equalizer and a slowly flowing now-playing card; portrait and landscape layouts; an adaptive launcher icon (with a themed variant).",
             "The title bar hides after a few seconds; pull down or tap its handle to bring it back. In the YouTube tab the bars scroll away so the page gets the whole screen.",
             "<b>Battery:</b> the screen is not kept on unless you switch <i>Nie wygaszaj ekranu</i> on; locks are held only while needed; the network updates to guests are calm; animations run only while music plays.",
         ]),
-        ("🔒 Private by design", [
+        ("Private by design", [
             "<b>No account, no tracking, no analytics, no ads.</b> The queue lives on the phone. The only traffic is YouTube's own and the local web page.",
             "The page is plain HTTP on your local network (no TLS): use a network you trust. Guests get random tokens; the host approves every proposal.",
             "<b>Open source</b> (AGPL-3.0). Components used: GeckoView, uBlock Origin, Ktor, Jetpack Compose and others, listed in the repository.",
         ]),
     ],
-    shots_h="Party Queue in action", shots_sub="See what the host and guests can do.",
+    shots_h="Party Queue in action", shots_sub="Select a screenshot to enlarge it. The app interface is in Polish.",
     shots_app="More Android screenshots", shots_web="More browser screenshots",
     shot_close="Close", shot_previous="Previous", shot_next="Next",
     cap=dict(
@@ -118,20 +122,20 @@ T["en"] = dict(
         panel_video=("The + panel: a video", "Play it next or add it to the end of the queue."),
         landscape=("Landscape", "The player on the left, the tabs on the right."),
         light=("Light theme", "Light, dark or automatic."),
-        web_queue_dark=("Host page on a computer – dark", "Two columns, the keyboard and mouse work as you expect."),
+        web_queue_dark=("Host page on a computer – dark", "Control playback and the queue side by side with a keyboard and mouse."),
         web_queue_light=("Host page – light", "Same page in the light theme."),
         web_search=("Search on the host page", "Next / end of the queue as icon buttons."),
         web_proposals=("Proposals on the host page", "Approve as next or at the end, or reject."),
         web_guests=("Guests", "Who is online; promote, demote or remove."),
-        web_guest_queue=("A guest's view", "The live queue and what is playing."),
+        web_guest_queue=("The guest queue", "The live queue and what is playing."),
         web_guest_search=("A guest proposes a song", "The host decides."),
         web_mobile=("On phones", "The same page, in a phone layout."),
     ),
     inst_h="Install the APK",
     inst_sub="Party Queue is distributed directly on GitHub.",
     inst_steps=[
-        ("Download the APK on the phone", f"Use the QR code above or <a href=\"{APK}\">download the APK</a> in the phone’s browser. If the browser asks for confirmation, choose <i>Download anyway</i> or <i>Keep</i>."),
-        ("Allow the installation", "Open the downloaded <code>party-queue.apk</code>. If Android asks, allow your browser (or file manager) to <i>Install unknown apps</i>: <i>Settings → Apps → Special access → Install unknown apps</i>. Google Play Protect may say the app was not scanned or comes from an unknown developer – choose <i>More details → Install anyway</i>."),
+        ("Download the APK on the phone", f"Use the QR code above or <a href=\"{APK}\">download the APK</a> in the phone’s browser. Check that the download comes from the official GitHub release."),
+        ("Allow the installation", "Open the downloaded <code>party-queue.apk</code>. If asked, go to <i>Settings → Apps → Special access → Install unknown apps</i> and allow installation from your browser or file manager. Only continue if you trust the source. You can revoke this permission afterwards."),
         ("Allow background playback", "Allow notifications on Android 13 and newer, then tap <i>Pozwól</i> (Allow) when the app asks to run in the background."),
         ("Connect and start the party", "Join the phone to Wi-Fi (or switch on its hotspot). Open the <i>YouTube</i> tab, pick a playlist, then show the QR code from the <i>Zaproś</i> tab. Guests must be on the same network."),
     ],
@@ -140,7 +144,7 @@ T["en"] = dict(
     verify_p="Every release carries a checksum file. Put both files in one folder and run:",
     verify_cmds="# macOS / Linux\nshasum -a 256 -c party-queue.apk.sha256\n\n# Windows (PowerShell)\n(Get-FileHash party-queue.apk -Algorithm SHA256).Hash.ToLower()   # compare with the .sha256 file\n\n# or install from a computer\nadb install -r party-queue.apk",
     upd_h="Update",
-    upd_sub="There is no store, so updates are manual – and just as simple.",
+    upd_sub="Install the latest APK over your current version to keep your queue and settings.",
     upd_steps=[
         ("Check which version you have", "<i>Settings → Apps → Party Queue</i> shows the version at the bottom. Find the latest version in the <a href=\"#download\">download section</a> or on the <a href=\"" + REPO + "/releases\">releases page</a>."),
         ("Download the new APK and open it", "Use the same QR code or link. Android installs it <b>over the old version</b>; your queue, guests and settings stay."),
@@ -150,7 +154,7 @@ T["en"] = dict(
     support_p="Party Queue is, and always will be, <b>completely free</b>: no ads, no paid features, no subscriptions, no accounts. I make it in my spare time. If you like what I do, you can buy me a coffee.",
     support_btn="☕ Buy me a coffee",
     support_note="Entirely optional – the app works the same for everyone.",
-    faq_h="Before you download",
+    faq_h="Frequently asked questions",
     faq=[
         ("Does it cost anything?", "No. There are no ads, paid features or subscriptions, and it will stay that way."),
         ("Can I use an iPhone as the host?", "No – the host must be an Android phone (Android 10+, 64-bit). Guests can use any phone, tablet or computer with a browser."),
@@ -173,42 +177,45 @@ T["en"] = dict(
 
 T["pl"] = dict(
     lang="pl", other="en", other_name="English", locale="pl_PL",
-    title="Party Queue – imprezowy jukebox na Androida: YouTube bez reklam, goście dodają piosenki",
-    desc="Party Queue zamienia telefon z Androidem w imprezowy jukebox: YouTube bez reklam i kolejka, do której każdy dodaje piosenki z własnego telefonu lub laptopa przez stronę WWW. Bez kont. Darmowa i otwarta.",
-    nav=[("how", "Jak to działa"), ("screens", "Zrzuty ekranu"), ("faq", "Pytania"), ("download", "Pobierz")],
+    title="Party Queue – Jukebox na Androida z YouTube bez reklam",
+    desc="Zamień telefon z Androidem w darmową szafę grającą. Goście skanują kod QR i proponują utwory z YouTube w przeglądarce. Ty wybierasz, co zagra. Bez reklam.",
+    image_alt="Party Queue na Androida. Jeden telefon. Jedna kolejka. Wasze piosenki. Ekran aplikacji obok płyty winylowej.",
+    nav=[("how", "Jak to działa"), ("screens", "Zrzuty ekranu"), ("faq", "Pytania"), ("features", "Funkcje")],
+    download="Pobierz",
     nav_label="Sekcje strony", skip="Przejdź do treści",
     theme_label="Motyw kolorystyczny", theme=("Auto", "Jasny", "Ciemny"),
-    eyebrow="Dla gospodarzy domówek i urodzin",
-    h1="Jeden telefon.<br>Jedna kolejka.<br><span>Piosenki wszystkich.</span>",
-    lead="Muzyką nie rządzi już ten, kto akurat trzyma telefon. Goście proponują piosenki z przeglądarki, Ty decydujesz, co zagra dalej, a YouTube gra bez reklam.",
+    eyebrow="Imprezowy jukebox na Androida",
+    h1="Jeden telefon.<br>Jedna kolejka.<br><span>Wasze piosenki.</span>",
+    lead="Goście skanują kod QR i proponują utwory z YouTube na swoich telefonach. Ty wybierasz, co zagra dalej. Bez reklam.",
     hero_dl="Pobierz na Androida", hero_how="Jak to działa",
-    req="Dla gospodarza: Android 10+ (arm64) · Gościom wystarczy przeglądarka",
+    req="Android 10+ (arm64)", free="Za darmo i z otwartym kodem",
     dl_h="Pobierz Party Queue",
     dl_sub="Pobierz plik APK na telefon lub tablet z Androidem, z którego będziesz odtwarzać muzykę.",
-    dl_btn="Pobierz APK", qr_main="Jesteś przy komputerze? Zeskanuj kod telefonem gospodarza.",
+    dl_btn="Pobierz APK", qr_main="Zeskanuj kod telefonem gospodarza, aby pobrać APK.",
     latest="Wersja {v} · {date} · {mb} MB", latest_no_size="Wersja {v} · {date}",
     latest_fallback="APK · ok. 225 MB",
-    dl_links=[("Informacje o wydaniach", REPO + "/releases"), ("Suma kontrolna SHA-256", SHA), ("Jak zaktualizować", "#update")],
-    why_h="Muzyką rządzi ten, kto trzyma telefon",
+    dl_links=[("Instalacja", "#install"), ("Aktualizacja", "#update"), ("Pomoc", "#help"),
+              ("Informacje o wydaniach", REPO + "/releases"), ("Suma kontrolna SHA-256", SHA)],
+    why_h="Dlaczego stworzyłem Party Queue",
     pains=["Ktoś przełącza piosenkę w połowie, bo telefon leżał pod ręką.",
            "Reklama wchodzi w najlepszym momencie wieczoru.",
            "Każdy ma swoją propozycję, ale nikt nie chce instalować aplikacji i zakładać konta na jedną noc."],
     story=["Na swoje 35. urodziny chciałem, żeby każdy mógł podejść, dorzucić piosenkę i zobaczyć, kiedy zagra.",
-           "Nie znalazłem aplikacji, która robiłaby to bez kont, instalowania u gości i reklam. Dlatego w sześć dni, od 7 do 12 października 2026, napisałem Party Queue."],
+           "Zależało mi, żeby goście nie musieli nic instalować ani zakładać kont, a muzyka grała bez reklam. Dlatego w sześć dni, od 7 do 12 października 2026, napisałem Party Queue."],
     story_by="Michał Mleczko, autor Party Queue",
     story_link=("Przeczytaj, jak powstało", STORY),
-    reasons_h="Dlaczego nie zwykła playlista?",
-    reasons=[("Następna piosenka już czeka", "YouTube każe osobom z blokadą reklam czekać 5–13 sekund na start filmu. Party Queue wczytuje następny utwór w drugim, ukrytym odtwarzaczu, więc tej przerwy nie słychać."),
-             ("Goście nic nie instalują", "Telefon gospodarza udostępnia stronę w sieci lokalnej. Gość skanuje kod QR, wpisuje imię i szuka piosenki."),
-             ("Ostatnie słowo należy do Ciebie", "Każda propozycja czeka na Twoją zgodę. Chcesz potańczyć? Zrób ze znajomej osoby współgospodarza z takimi samymi uprawnieniami.")],
+    reasons_h="Dlaczego Party Queue?",
+    reasons=[("Goście nic nie instalują", "Wystarczy zeskanować kod QR, wpisać imię i wybrać utwór w przeglądarce."),
+             ("Ty układasz kolejkę", "Zatwierdzaj utwory, zmieniaj ich kolejność lub zaproś kogoś do współprowadzenia."),
+             ("YouTube bez reklam", "Kolejny utwór wczytuje się, gdy gra poprzedni, nawet przy wyłączonym ekranie.")],
     how_h="Jak to działa",
-    how_sub="Gospodarz odtwarza muzykę, a wszyscy pomagają ułożyć kolejkę.",
+    how_sub="Gościom wystarczy przeglądarka i dostęp do tej samej sieci Wi-Fi.",
     how=[("Przygotuj telefon gospodarza", "Zainstaluj Party Queue, podłącz telefon do głośników i połącz się z Wi-Fi lub włącz hotspot."),
          ("Ułóż kolejkę", "Otwórz playlistę z YouTube lub wyszukaj piosenki w aplikacji. Dodaj utwory i wybierz, co zagra dalej."),
          ("Zaproś gości", "Pokaż kod QR z karty <i>Zaproś</i>. Goście w tej samej sieci skanują kod, wpisują imię i proponują piosenki z przeglądarki.")],
     feat_h="Poznaj funkcje",
     groups=[
-        ("▶ Gra YouTube – bez reklam", [
+        ("Gra YouTube – bez reklam", [
             "<b>Odtwarzanie bez reklam</b> w osadzonym silniku Firefoksa (GeckoView) z wbudowanym uBlock Origin. Bez konta Google i bez klucza API.",
             "<b>Gra przy wyłączonym ekranie</b> (usługa na pierwszym planie i powiadomienie). Blokady procesora i Wi-Fi są trzymane tylko wtedy, gdy są potrzebne.",
             "<b>Natychmiastowa zmiana piosenki:</b> następna jest już wczytana w ukrytym, drugim odtwarzaczu. YouTube każe osobom z blokadą reklam czekać 5–13 s na start filmu; w ten sposób to czekanie znika.",
@@ -219,7 +226,7 @@ T["pl"] = dict(
             "<b>Mówi, co jest nie tak:</b> jeśli piosenka nie ruszyła po 20 s, aplikacja podaje powód – brak internetu, sieć bez dostępu, Oszczędzanie danych, uśpienie Androida, tryb oszczędzania baterii albo po prostu wolny start. Piosenki, których nie da się odtworzyć, są pomijane po 45 s.",
             "Okienka cookies są odrzucane automatycznie; kolejka przetrwa restart (wraca zatrzymana).",
         ]),
-        ("☰ Kolejka pod Twoją kontrolą", [
+        ("Kolejka pod Twoją kontrolą", [
             "<b>Playlisty:</b> otwórz dowolną publiczną lub niepubliczną playlistę YouTube i wybierz <i>Ustaw jako aktualną playlistę</i>. Utwory zachowują kolejność z YouTube (losowa kolejność to przełącznik); wczytuje się ok. 100 pierwszych. Miksy YouTube można importować ze strony filmu. Playlisty prywatne działają po zalogowaniu (eksperymentalnie – najłatwiej ustawić je jako <i>Niepubliczne</i>).",
             "<b>Wyszukiwanie w aplikacji:</b> <i>Szukaj piosenki do dodania</i> otwiera pełnoekranowe wyszukiwanie (tytuł, wykonawca albo wklejony link). Każdy wynik ma dwa przyciski z ikonką – strzałka na początek listy (<b>zagraj jako następną</b>) i strzałka na koniec (<b>na koniec kolejki</b>). Wyszukiwanie zostaje otwarte, więc dodasz kilka piosenek pod rząd.",
             "<b>Karta YouTube:</b> prawdziwy mobilny YouTube z <b>paskiem adresu</b> (wpisz wyszukiwanie albo wklej link do filmu lub playlisty). Strona zajmuje cały ekran – paski aplikacji przewijają się razem z nią. Okrągły przycisk <b>+</b> jest szary, gdy na stronie nie ma czego dodać; na playliście lub filmie wysuwa się panel (playlista: losowa kolejność i <i>ustaw jako aktualną</i>; film: <i>następna</i> / <i>na koniec kolejki</i>), który potem znika.",
@@ -227,31 +234,31 @@ T["pl"] = dict(
             "<b>Propozycje</b> gości czekają w karcie <i>Propozycje</i>. Zatwierdzasz każdą jako <b>następną</b> albo <b>na koniec</b>, albo odrzucasz.",
             "Miniaturki wszędzie; długie tytuły przewijają się powoli, żebyś mógł je przeczytać (stoją w miejscu, jeśli wyłączysz animacje w Androidzie).",
         ]),
-        ("👥 Goście wchodzą przez link, nie przez aplikację", [
+        ("Goście wchodzą przez link, nie przez aplikację", [
             "Telefon udostępnia <b>stronę WWW w sieci lokalnej</b> (<code>http://192.168.x.x:8080/</code>). Karta <i>Zaproś</i> pokazuje jej <b>kod QR</b>, adres, <i>Udostępnij link</i> i <i>Kopiuj</i> oraz pozwala wybrać sieć, jeśli telefon ma ich kilka.",
             "Gość wpisuje <b>imię</b> i jest w środku – bez kodu, bez konta, bez instalowania. Działa na telefonach, tabletach i komputerach.",
             "Goście widzą <b>kolejkę na żywo</b> i co gra, <b>szukają na YouTube</b>, <b>proponują piosenki</b> (do 5 oczekujących, bez duplikatów), śledzą swoje propozycje i mogą <b>poprosić o uprawnienia hosta</b>.",
             "Możesz zamknąć drzwi (<i>Przyjmuj nowych gości</i>), zobaczyć, kto jest online, usunąć każdego i <b>zrobić z dowolnego gościa współhosta</b> jednym dotknięciem – bez prośby. Jego strona przeładuje się w tryb hosta; możesz mu to odebrać w każdej chwili.",
             "Jeśli router izoluje urządzenia w Wi-Fi, użyj hotspotu na telefonie.",
         ]),
-        ("⌨ Prowadź z laptopa albo innego telefonu", [
+        ("Prowadź z laptopa albo innego telefonu", [
             "<b>Współhost ma takie same uprawnienia jak host</b>: play/pauza, przewijanie (kliknięcie paska postępu), poprzedni/następny, powtarzanie, głośność; przesuwanie, granie od razu, usuwanie i czyszczenie kolejki; zatwierdzanie propozycji i innych współhostów; wczytanie playlisty z linku; szukanie i dodawanie piosenek jako następnych lub na koniec.",
             "Strona jest <b>responsywna</b>: układ na telefon i dwukolumnowy na komputer, motyw jasny/ciemny/auto, pasek przy utracie połączenia i automatyczne łączenie ponownie.",
             "<b>Klawiatura:</b> <kbd>Spacja</kbd> play/pauza · <kbd>N</kbd> / <kbd>P</kbd> następny / poprzedni · <kbd>R</kbd> powtarzanie · <kbd>+</kbd> <kbd>−</kbd> głośność · <kbd>M</kbd> wyciszenie · <kbd>↑</kbd> <kbd>↓</kbd> albo <kbd>J</kbd> <kbd>K</kbd> wybór piosenki · <kbd>Enter</kbd> zagraj ją · <kbd>T</kbd> na górę · <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> przesuń · <kbd>Delete</kbd> usuń · <kbd>/</kbd> szukaj · <kbd>1</kbd>–<kbd>5</kbd> karty · <kbd>D</kbd> motyw · <kbd>?</kbd> pomoc.",
             "<b>Mysz:</b> przeciąganie do zmiany kolejności, dwuklik odtwarza, przyciski z ikonkami i podpowiedziami ze skrótem.",
         ]),
-        ("🎨 Wygląda jak impreza, oszczędza energię", [
+        ("Wygląd i zużycie baterii", [
             "Motyw jasny, ciemny albo automatyczny; gradienty, animowany equalizer i powoli płynąca karta „teraz gra”; układ pionowy i poziomy; adaptacyjna ikona aplikacji (także w wersji monochromatycznej).",
-            "Pasek tytułowy chowa się po kilku sekundach; przeciągnij w dół lub stuknij jego uchwyt, żeby wrócił. W karcie YouTube paski przewijają się z stroną, więc dostaje ona cały ekran.",
+            "Pasek tytułowy chowa się po kilku sekundach; przeciągnij w dół lub stuknij jego uchwyt, żeby wrócił. W karcie YouTube paski przewijają się ze stroną, więc dostaje ona cały ekran.",
             "<b>Bateria:</b> ekran nie jest trzymany włączony, dopóki nie włączysz <i>Nie wygaszaj ekranu</i>; blokady tylko wtedy, gdy trzeba; spokojne aktualizacje dla gości; animacje tylko podczas grania.",
         ]),
-        ("🔒 Prywatność od początku", [
+        ("Prywatność od początku", [
             "<b>Bez konta, bez śledzenia, bez analityki, bez reklam.</b> Kolejka mieszka w telefonie. Jedyny ruch to YouTube i lokalna strona WWW.",
             "Strona działa przez zwykłe HTTP w sieci lokalnej (bez TLS): używaj zaufanej sieci. Goście dostają losowe tokeny; host zatwierdza każdą propozycję.",
             "<b>Otwarte oprogramowanie</b> (AGPL-3.0). Użyte składniki: GeckoView, uBlock Origin, Ktor, Jetpack Compose i inne – lista w repozytorium.",
         ]),
     ],
-    shots_h="Party Queue w akcji", shots_sub="Zobacz, co mogą zrobić gospodarz i goście.",
+    shots_h="Party Queue w akcji", shots_sub="Wybierz zrzut ekranu, aby zobaczyć go w powiększeniu.",
     shots_app="Więcej zrzutów z Androida", shots_web="Więcej zrzutów z przeglądarki",
     shot_close="Zamknij", shot_previous="Poprzedni", shot_next="Następny",
     cap=dict(
@@ -264,7 +271,7 @@ T["pl"] = dict(
         panel_video=("Panel +: film", "Zagraj jako następny albo dodaj na koniec kolejki."),
         landscape=("Widok poziomy", "Odtwarzacz po lewej, karty po prawej."),
         light=("Motyw jasny", "Jasny, ciemny albo automatyczny."),
-        web_queue_dark=("Strona hosta na komputerze – ciemna", "Dwie kolumny; klawiatura i mysz działają tak, jak trzeba."),
+        web_queue_dark=("Strona hosta na komputerze – ciemna", "Steruj odtwarzaniem i kolejką za pomocą klawiatury i myszy."),
         web_queue_light=("Strona hosta – jasna", "Ta sama strona w jasnym motywie."),
         web_search=("Wyszukiwanie na stronie hosta", "Następna / na koniec kolejki jako przyciski z ikonami."),
         web_proposals=("Propozycje na stronie hosta", "Zatwierdź jako następną lub na koniec albo odrzuć."),
@@ -276,8 +283,8 @@ T["pl"] = dict(
     inst_h="Zainstaluj plik APK",
     inst_sub="Party Queue pobierasz bezpośrednio z GitHuba.",
     inst_steps=[
-        ("Pobierz APK na telefon", f"Użyj kodu QR powyżej lub <a href=\"{APK}\">pobierz APK</a> w przeglądarce telefonu. Jeśli przeglądarka poprosi o potwierdzenie, wybierz <i>Pobierz mimo to</i> lub <i>Zachowaj</i>."),
-        ("Zezwól na instalację", "Otwórz pobrany <code>party-queue.apk</code>. Jeśli Android zapyta, pozwól przeglądarce (albo menedżerowi plików) <i>Instalować nieznane aplikacje</i>: <i>Ustawienia → Aplikacje → Dostęp specjalny → Instalowanie nieznanych aplikacji</i>. Google Play Protect może napisać, że aplikacja nie była skanowana albo pochodzi od nieznanego dewelopera – wybierz <i>Więcej szczegółów → Zainstaluj mimo to</i>."),
+        ("Pobierz APK na telefon", f"Użyj kodu QR powyżej lub <a href=\"{APK}\">pobierz APK</a> w przeglądarce telefonu. Sprawdź, czy plik pochodzi z oficjalnego wydania na GitHubie."),
+        ("Zezwól na instalację", "Otwórz pobrany <code>party-queue.apk</code>. Jeśli Android poprosi o zgodę, otwórz <i>Ustawienia → Aplikacje → Specjalny dostęp → Instalowanie nieznanych aplikacji</i>. Zezwól na instalację z przeglądarki lub menedżera plików tylko wtedy, gdy ufasz źródłu. Po instalacji możesz cofnąć zgodę."),
         ("Zezwól na odtwarzanie w tle", "W Androidzie 13 lub nowszym zezwól na powiadomienia. Gdy aplikacja poprosi o zgodę na pracę w tle, wybierz <i>Pozwól</i>."),
         ("Połącz i zacznij imprezę", "Połącz telefon z Wi-Fi (albo włącz hotspot). Otwórz kartę <i>YouTube</i>, wybierz playlistę i pokaż kod QR z karty <i>Zaproś</i>. Goście muszą być w tej samej sieci."),
     ],
@@ -286,7 +293,7 @@ T["pl"] = dict(
     verify_p="Każde wydanie ma plik z sumą kontrolną. Połóż oba pliki w jednym folderze i uruchom:",
     verify_cmds="# macOS / Linux\nshasum -a 256 -c party-queue.apk.sha256\n\n# Windows (PowerShell)\n(Get-FileHash party-queue.apk -Algorithm SHA256).Hash.ToLower()   # porównaj z plikiem .sha256\n\n# albo instalacja z komputera\nadb install -r party-queue.apk",
     upd_h="Aktualizacja",
-    upd_sub="Nie ma sklepu, więc aktualizacje są ręczne – i równie proste.",
+    upd_sub="Zainstaluj najnowszy plik APK na obecnej wersji, aby zachować kolejkę i ustawienia.",
     upd_steps=[
         ("Sprawdź, jaką masz wersję", "<i>Ustawienia → Aplikacje → Party Queue</i> pokazuje wersję na dole. Najnowszą wersję znajdziesz w <a href=\"#download\">sekcji pobierania</a> lub na <a href=\"" + REPO + "/releases\">stronie wydań</a>."),
         ("Pobierz nowy APK i otwórz go", "Użyj tego samego kodu QR lub linku. Android zainstaluje go <b>na starej wersji</b>; kolejka, goście i ustawienia zostają."),
@@ -296,7 +303,7 @@ T["pl"] = dict(
     support_p="Party Queue jest i zawsze będzie <b>w pełni darmowa</b>: bez reklam, bez płatnych funkcji, bez subskrypcji, bez kont. Robię ją w wolnym czasie. Jeśli podoba Ci się to, co robię, możesz postawić mi kawę.",
     support_btn="☕ Postaw mi kawę",
     support_note="Całkowicie dobrowolnie – aplikacja działa tak samo dla wszystkich.",
-    faq_h="Zanim pobierzesz",
+    faq_h="Najczęstsze pytania",
     faq=[
         ("Czy to coś kosztuje?", "Nie. Nie ma reklam, płatnych funkcji ani subskrypcji i tak zostanie."),
         ("Czy iPhone może być gospodarzem?", "Nie – gospodarzem musi być telefon z Androidem (10+, 64-bitowy). Goście mogą używać dowolnego telefonu, tabletu lub komputera z przeglądarką."),
@@ -337,7 +344,7 @@ def screenshots(t, keys):
         figures.append(f'''
 <figure class="{shape}">
   <a class="shot" href="../{path}">
-    <span class="shot-media"><img loading="lazy" decoding="async" src="../{path}" alt=""></span>
+    <span class="shot-media"><img loading="lazy" decoding="async" src="../{path}" alt="{description}"></span>
     <span class="shot-title">{title}</span>
   </a>
   <figcaption>{description}</figcaption>
@@ -358,12 +365,73 @@ def steps(items, heading="h3"):
     return "\n".join(f"<li><{heading}>{title}</{heading}><p>{description}</p></li>" for title, description in items)
 
 
+PICKER = dict(
+    lang="", title="Party Queue – Android jukebox / Szafa grająca na Androida",
+    desc="One phone. One queue. Everyone’s songs. / Jeden telefon. Jedna kolejka. Wasze piosenki.",
+    image_alt="Party Queue – Android jukebox / Szafa grająca na Androida",
+)
+
+
+def preview(t):
+    return f'{SITE}/assets/img/party-queue-{t["lang"] or "home"}.jpg'
+
+
+def metadata(t):
+    lang = t["lang"]
+    url = f"{SITE}/{lang}/" if lang else SITE + "/"
+    title, desc, alt = (html.escape(t[k]) for k in ("title", "desc", "image_alt"))
+    locales = ""
+    if lang:
+        locales = f'''<meta property="og:locale" content="{t["locale"]}">
+<meta property="og:locale:alternate" content="{T[t["other"]]["locale"]}">'''
+    return f'''<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{SITE}/en/">
+<link rel="alternate" hreflang="pl" href="{SITE}/pl/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Party Queue">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+{locales}
+<meta property="og:image" content="{preview(t)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{preview(t)}">
+<meta name="twitter:image:alt" content="{alt}">'''
+
+
+def app_schema(t):
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "MobileApplication",
+        "name": "Party Queue", "description": t["desc"],
+        "url": f'{SITE}/{t["lang"]}/', "image": preview(t),
+        "screenshot": f'{SITE}/{screen_path("queue")}',
+        "applicationCategory": "MultimediaApplication", "operatingSystem": "Android 10+",
+        "downloadUrl": APK, "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "PLN"},
+    }, ensure_ascii=False, indent=2)
+
+
+def icon(name):
+    return f'<svg class="icon" width="20" height="20" aria-hidden="true"><use href="../assets/icons.svg#{name}"/></svg>'
+
+
 def page(t):
     L, O = t["lang"], t["other"]
-    nav = "".join(f'<a{" class=nav-cta" if anchor == "download" else ""} href="#{anchor}">{label}</a>' for anchor, label in t["nav"])
+    nav = "".join(f'<a href="#{anchor}">{label}</a>' for anchor, label in t["nav"])
     pains = "".join(f"<li>{item}</li>" for item in t["pains"])
     story = "".join(f"<p>{item}</p>" for item in t["story"])
-    reasons = "".join(f"<li><h3>{title}</h3><p>{text}</p></li>" for title, text in t["reasons"])
+    reasons = "".join(f"<li>{icon(symbol)}<div><h3>{title}</h3><p>{text}</p></div></li>"
+                      for symbol, (title, text) in zip(("qr", "list", "music"), t["reasons"]))
     themes = "".join(f'<option value="{value}">{label}</option>' for value, label in zip(("auto", "light", "dark"), t["theme"]))
     feats = "".join(
         f'<details><summary>{title}</summary><ul>' + "".join(f"<li>{item}</li>" for item in items) + "</ul></details>"
@@ -371,27 +439,15 @@ def page(t):
     links = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in t["dl_links"])
     faq, trouble = ("".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t[key]) for key in ("faq", "help"))
     foot = "".join(f'<a href="{u}">{n}</a>' for n, u in t["foot_r"])
-    hero_shot = "../assets/img/screens/web-queue-dark.jpg"
-    phone_shot = "../assets/img/screens/app-queue.jpg"
     return f'''<!doctype html>
 <html lang="{L}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(t["title"])}</title>
-<meta name="description" content="{html.escape(t["desc"])}">
+{metadata(t)}
 <link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
-<link rel="alternate" hreflang="pl" href="{SITE}/pl/">
-<link rel="alternate" hreflang="x-default" href="{SITE}/">
-<link rel="canonical" href="{SITE}/{L}/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{html.escape(t["title"])}">
-<meta property="og:description" content="{html.escape(t["desc"])}">
-<meta property="og:url" content="{SITE}/{L}/">
-<meta property="og:locale" content="{t["locale"]}">
-<meta property="og:image" content="{SITE}/assets/img/screens/web-queue-dark.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{app_schema(t)}</script>
 <script>
   try {{
     const theme = localStorage.getItem('pqTheme');
@@ -405,52 +461,42 @@ def page(t):
 <a class="skip" href="#top">{t["skip"]}</a>
 <header class="top"><div class="wrap header-inner">
   <a class="brand" href="#top"><img src="../assets/img/icon.svg" alt="" width="36" height="36">Party Queue</a>
-  <nav class="main" aria-label="{t["nav_label"]}">{nav}</nav>
   <div class="preferences">
-    <select id="theme" aria-label="{t["theme_label"]}" title="{t["theme_label"]}" hidden>{themes}</select>
-    <a class="language" href="../{O}/" hreflang="{O}" lang="{O}" data-lang="{O}">{t["other_name"]}</a>
+    <a class="language" href="../{O}/" hreflang="{O}" lang="{O}" aria-label="{O.upper()} – {t["other_name"]}" title="{t["other_name"]}" data-lang="{O}">{icon("globe")}{O.upper()}</a>
+    <label class="theme" hidden>{icon("theme")}<select id="theme" aria-label="{t["theme_label"]}" title="{t["theme_label"]}">{themes}</select></label>
+    <a class="btn primary nav-cta" href="#download">{icon("download")}{t["download"]}</a>
+    <button class="menu" type="button" aria-label="{t["nav_label"]}" aria-controls="navigation" aria-expanded="false" hidden>{icon("menu")}</button>
   </div>
+  <nav class="main" id="navigation" aria-label="{t["nav_label"]}">{nav}<a class="mobile-download" href="#download">{t["download"]}</a></nav>
 </div></header>
 
 <main id="top" tabindex="-1">
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="eyebrow">{t["eyebrow"]}</p>
+    <p class="eyebrow">{icon("wave")}{t["eyebrow"]}</p>
     <h1>{t["h1"]}</h1>
     <p class="lead">{t["lead"]}</p>
     <div class="cta">
-      <a class="btn primary" href="#download">{t["hero_dl"]} <span aria-hidden="true">↓</span></a>
-      <a class="btn secondary" href="#how">{t["hero_how"]}</a>
+      <a class="btn primary" href="#download">{icon("android")}{t["hero_dl"]}</a>
+      <a class="btn secondary" href="#how">{icon("play")}{t["hero_how"]}</a>
     </div>
-    <p class="meta">{t["req"]}</p>
+    <p class="meta">{t["req"]} <span>·</span> <a href="{REPO}">{t["free"]}</a></p>
   </div>
   <a class="hero-art" href="#screens" aria-label="{t["shots_h"]}">
-    <img class="hero-web" src="{hero_shot}" alt="" width="1440" height="813" fetchpriority="high">
-    <img class="hero-phone" src="{phone_shot}" alt="" width="720" height="1400">
+    <span class="record"></span>
+    <span class="phone"><img src="../{screen_path("queue")}" alt="{html.escape(t["cap"]["queue"][1])}" width="720" height="1400" fetchpriority="high"></span>
   </a>
 </div></section>
 
-<section class="section why" id="why"><div class="wrap why-grid">
-  <div>
-    <h2>{t["why_h"]}</h2>
-    <ul class="pains" role="list">{pains}</ul>
-  </div>
-  <div class="story">
-    {story}
-    <p class="story-by">{t["story_by"]}</p>
-    <a href="{t["story_link"][1]}">{t["story_link"][0]}</a>
-  </div>
+<section id="reasons"><div class="wrap">
+  <h2 class="sr-only">{t["reasons_h"]}</h2>
+  <ul class="reasons" role="list">{reasons}</ul>
 </div></section>
 
 <section class="section how" id="how"><div class="wrap">
   <h2>{t["how_h"]}</h2>
   <p class="sub">{t["how_sub"]}</p>
   <ol class="steps setup-steps" role="list">{steps(t["how"])}</ol>
-</div></section>
-
-<section class="section" id="reasons"><div class="wrap">
-  <h2>{t["reasons_h"]}</h2>
-  <ul class="reasons" role="list">{reasons}</ul>
 </div></section>
 
 <section class="section screenshots" id="screens"><div class="wrap">
@@ -464,7 +510,7 @@ def page(t):
     <div>
       <h2>{t["dl_h"]}</h2>
       <p class="sub">{t["dl_sub"]}</p>
-      <a class="btn primary" href="{APK}">{t["dl_btn"]} <span aria-hidden="true">↓</span></a>
+      <a class="btn primary" href="{APK}">{icon("download")}{t["dl_btn"]}</a>
       <p class="meta" data-latest="{t["latest"]}" data-latest-no-size="{t["latest_no_size"]}">{t["latest_fallback"]}</p>
       <ul class="link-list" role="list">{links}</ul>
     </div>
@@ -509,6 +555,18 @@ def page(t):
   <div class="disclosures">{trouble}</div>
 </div></section>
 
+<section class="section why" id="why"><div class="wrap why-grid">
+  <div>
+    <h2>{t["why_h"]}</h2>
+    <ul class="pains" role="list">{pains}</ul>
+  </div>
+  <div class="story">
+    {story}
+    <p class="story-by">{t["story_by"]}</p>
+    <a href="{t["story_link"][1]}">{t["story_link"][0]}</a>
+  </div>
+</div></section>
+
 <section class="section" id="support"><div class="wrap"><div class="support">
   <h2>{t["support_h"]}</h2>
   <p>{t["support_p"]}</p>
@@ -524,6 +582,7 @@ def page(t):
 
 <dialog id="shot-viewer" aria-label="{t["shots_h"]}">
   <div class="viewer-toolbar">
+    <span class="position"></span>
     <button class="btn secondary" type="button" data-previous>{t["shot_previous"]}</button>
     <button class="btn secondary" type="button" data-next>{t["shot_next"]}</button>
     <form method="dialog"><button class="btn secondary" autofocus>{t["shot_close"]}</button></form>
@@ -549,14 +608,8 @@ with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Party Queue</title>
-<meta name="description" content="Party Queue – a party jukebox for Android. / Imprezowy jukebox na Androida.">
+{metadata(PICKER)}
 <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
-<link rel="alternate" hreflang="pl" href="{SITE}/pl/">
-<link rel="alternate" hreflang="x-default" href="{SITE}/">
-<meta property="og:title" content="Party Queue">
-<meta property="og:image" content="{SITE}/assets/img/screens/web-queue-dark.jpg">
 <script>
   const query = new URLSearchParams(location.search);
   if (!query.has('choose')) {{
@@ -574,7 +627,7 @@ with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
 <main class="language-picker">
   <img src="assets/img/icon.svg" alt="" width="80" height="80">
   <h1>Party Queue</h1>
-  <p>One phone. One queue. Everyone’s songs.<br><span lang="pl">Jeden telefon. Jedna kolejka. Piosenki wszystkich.</span></p>
+  <p>One phone. One queue. Everyone’s songs.<br><span lang="pl">Jeden telefon. Jedna kolejka. Wasze piosenki.</span></p>
   <div class="cta">
     <a class="btn secondary" href="en/" hreflang="en" lang="en" data-lang="en">English</a>
     <a class="btn secondary" href="pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a>
@@ -593,7 +646,18 @@ with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
-    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-            + "".join(f'  <url><loc>{SITE}/{L}/</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="pl" href="{SITE}/pl/"/></url>\n' for L in ("en", "pl"))
-            + "</urlset>\n")
+    f.write('''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+''')
+    for t in (PICKER, *T.values()):
+        path = t["lang"] + "/" if t["lang"] else ""
+        f.write(f'''  <url>
+    <loc>{SITE}/{path}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="{SITE}/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>
+    <image:image><image:loc>{preview(t)}</image:loc></image:image>
+  </url>
+''')
+    f.write("</urlset>\n")
 print("built")
